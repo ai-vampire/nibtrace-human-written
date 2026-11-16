@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<ruleset name="Written by Human">
+	<description>WordPress Coding Standards for the Written by Human plugin, its tests and tools.</description>
+
+	<file>plugin/written-by-human</file>
+	<file>bin</file>
+	<file>tests/php</file>
+
+	<exclude-pattern>plugin/written-by-human/build/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="parallel" value="8"/>
+	<arg value="sp"/>
+
+	<config name="minimum_wp_version" value="7.0"/>
+
+	<rule ref="WordPress-Extra">
+		<!-- Classes follow PSR-4 file names (PLAN.md section 10) instead of class-*.php. -->
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+	<rule ref="WordPress-Docs"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="written-by-human"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="WrittenByHuman"/>
+				<element value="written_by_human"/>
+				<element value="wbhuman"/>
+			</property>
+		</properties>
+		<!-- The test bootstrap sets the WordPress test suite's own constants and globals. -->
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+
+	<!-- Test method names state the behaviour they check; a doc comment would repeat them. -->
+	<rule ref="Squiz.Commenting.FunctionComment.Missing">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+	<rule ref="Generic.Commenting.DocComment.MissingShort">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+
+	<!-- Command-line tools and tests run outside WordPress's filesystem layer. -->
+	<rule ref="WordPress.WP.AlternativeFunctions">
+		<exclude-pattern>bin/*</exclude-pattern>
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+</ruleset>

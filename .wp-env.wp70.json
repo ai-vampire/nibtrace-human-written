@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"core": "https://wordpress.org/wordpress-7.0.8.zip",
+	"phpVersion": "8.1",
+	"port": 8886,
+	"testsEnvironment": false,
+	"config": {
+		"AUTOMATIC_UPDATER_DISABLED": true,
+		"WP_AUTO_UPDATE_CORE": false
+	},
+	"plugins": [
+		"./plugin/written-by-human"
+	],
+	"mappings": {
+		"wp-content/written-by-human-dev/bin": "./bin",
+		"wp-content/written-by-human-dev/tests": "./tests",
+		"wp-content/written-by-human-dev/vendor": "./vendor"
+	}
+}

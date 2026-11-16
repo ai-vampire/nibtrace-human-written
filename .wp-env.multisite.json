@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"core": null,
+	"phpVersion": "8.3",
+	"port": 8885,
+	"multisite": true,
+	"testsEnvironment": false,
+	"config": {
+		"AUTOMATIC_UPDATER_DISABLED": true,
+		"WP_AUTO_UPDATE_CORE": false
+	},
+	"plugins": [],
+	"mappings": {
+		"wp-content/plugins/written-by-human": "./plugin/written-by-human",
+		"wp-content/written-by-human-dev/bin": "./bin"
+	}
+}

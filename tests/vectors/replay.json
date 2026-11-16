@@ -1,0 +1,121 @@
+{
+	"description": "Shared vectors for applying ops to a state in PHP (includes/Recording/Replay.php) and TypeScript (src/record/state.ts): start units with origin runs, ops in order, then the expected units, moved count and number of ops that did not fit.",
+	"cases": [
+		{
+			"name": "typing at the end of a unit",
+			"start": [ { "id": "0#0", "text": "Hello", "excluded": false, "runs": [ [ 5, "unrecorded" ] ] } ],
+			"ops": [ { "op": "edit", "id": "0#0", "at": 5, "del": 0, "ins": " world", "runs": [ [ 6, "typed" ] ] } ],
+			"final": [ { "id": "0#0", "text": "Hello world", "excluded": false, "runs": [ [ 5, "unrecorded" ], [ 6, "typed" ] ] } ],
+			"moved": 0,
+			"errors": 0
+		},
+		{
+			"name": "a rename to the editor's block id, then an edit at the start",
+			"start": [ { "id": "0#0", "text": "Hello", "excluded": false, "runs": [ [ 5, "typed" ] ] } ],
+			"ops": [
+				{ "op": "rename", "from": "0#0", "to": "c1#0" },
+				{ "op": "edit", "id": "c1#0", "at": 0, "del": 0, "ins": "Oh, ", "runs": [ [ 4, "pasted" ] ] }
+			],
+			"final": [ { "id": "c1#0", "text": "Oh, Hello", "excluded": false, "runs": [ [ 4, "pasted" ], [ 5, "typed" ] ] } ],
+			"moved": 0,
+			"errors": 0
+		},
+		{
+			"name": "replacing text in the middle",
+			"start": [ { "id": "a#0", "text": "abcdefg", "excluded": false, "runs": [ [ 3, "typed" ], [ 4, "pasted" ] ] } ],
+			"ops": [ { "op": "edit", "id": "a#0", "at": 2, "del": 3, "ins": "XY", "runs": [ [ 2, "unattributed" ] ] } ],
+			"final": [ { "id": "a#0", "text": "abXYfg", "excluded": false, "runs": [ [ 2, "typed" ], [ 2, "unattributed" ], [ 2, "pasted" ] ] } ],
+			"moved": 0,
+			"errors": 0
+		},
+		{
+			"name": "inserting units first and after an anchor",
+			"start": [ { "id": "a#0", "text": "Middle", "excluded": false, "runs": [ [ 6, "typed" ] ] } ],
+			"ops": [
+				{ "op": "insert", "id": "b#0", "after": "a#0", "text": "Last", "excluded": false, "runs": [ [ 4, "typed" ] ] },
+				{ "op": "insert", "id": "c#0", "after": null, "text": "First", "excluded": false, "runs": [ [ 5, "unattributed" ] ] }
+			],
+			"final": [
+				{ "id": "c#0", "text": "First", "excluded": false, "runs": [ [ 5, "unattributed" ] ] },
+				{ "id": "a#0", "text": "Middle", "excluded": false, "runs": [ [ 6, "typed" ] ] },
+				{ "id": "b#0", "text": "Last", "excluded": false, "runs": [ [ 4, "typed" ] ] }
+			],
+			"moved": 0,
+			"errors": 0
+		},
+		{
+			"name": "moving, removing and excluding units",
+			"start": [
+				{ "id": "a#0", "text": "One", "excluded": false, "runs": [ [ 3, "typed" ] ] },
+				{ "id": "b#0", "text": "Two", "excluded": false, "runs": [ [ 3, "pasted" ] ] },
+				{ "id": "c#0", "text": "Three", "excluded": false, "runs": [ [ 5, "typed" ] ] }
+			],
+			"ops": [
+				{ "op": "move", "id": "c#0", "after": null },
+				{ "op": "remove", "id": "a#0" },
+				{ "op": "exclude", "id": "b#0", "excluded": true }
+			],
+			"final": [
+				{ "id": "c#0", "text": "Three", "excluded": false, "runs": [ [ 5, "typed" ] ] },
+				{ "id": "b#0", "text": "Two", "excluded": true, "runs": [ [ 3, "pasted" ] ] }
+			],
+			"moved": 0,
+			"errors": 0
+		},
+		{
+			"name": "moved text keeps its runs and is counted as moved",
+			"start": [ { "id": "a#0", "text": "End", "excluded": false, "runs": [ [ 3, "typed" ] ] } ],
+			"ops": [ { "op": "insert", "id": "b#0", "after": "a#0", "text": "Moved", "excluded": false, "runs": [ [ 3, "typed" ], [ 2, "pasted" ] ], "moved": true } ],
+			"final": [
+				{ "id": "a#0", "text": "End", "excluded": false, "runs": [ [ 3, "typed" ] ] },
+				{ "id": "b#0", "text": "Moved", "excluded": false, "runs": [ [ 3, "typed" ], [ 2, "pasted" ] ] }
+			],
+			"moved": 5,
+			"errors": 0
+		},
+		{
+			"name": "positions count code points, not UTF-16 units",
+			"start": [ { "id": "a#0", "text": "a\uD83D\uDE00be\u0301", "excluded": false, "runs": [ [ 5, "typed" ] ] } ],
+			"ops": [ { "op": "edit", "id": "a#0", "at": 2, "del": 1, "ins": "\uD83C\uDDF9\uD83C\uDDF7", "runs": [ [ 2, "pasted" ] ] } ],
+			"final": [ { "id": "a#0", "text": "a\uD83D\uDE00\uD83C\uDDF9\uD83C\uDDF7e\u0301", "excluded": false, "runs": [ [ 2, "typed" ], [ 2, "pasted" ], [ 2, "typed" ] ] } ],
+			"moved": 0,
+			"errors": 0
+		},
+		{
+			"name": "runs that do not cover the text make it unattributed, never typed",
+			"start": [ { "id": "a#0", "text": "x", "excluded": false, "runs": [ [ 1, "typed" ] ] } ],
+			"ops": [ { "op": "insert", "id": "b#0", "after": "a#0", "text": "abc", "excluded": false, "runs": [ [ 2, "typed" ] ] } ],
+			"final": [
+				{ "id": "a#0", "text": "x", "excluded": false, "runs": [ [ 1, "typed" ] ] },
+				{ "id": "b#0", "text": "abc", "excluded": false, "runs": [ [ 3, "unattributed" ] ] }
+			],
+			"moved": 0,
+			"errors": 1
+		},
+		{
+			"name": "ops that do not fit the state are reported and change nothing",
+			"start": [ { "id": "a#0", "text": "Keep", "excluded": false, "runs": [ [ 4, "typed" ] ] } ],
+			"ops": [
+				{ "op": "edit", "id": "missing#0", "at": 0, "del": 0, "ins": "x", "runs": [ [ 1, "typed" ] ] },
+				{ "op": "edit", "id": "a#0", "at": 3, "del": 5, "ins": "", "runs": [] },
+				{ "op": "rename", "from": "missing#0", "to": "b#0" },
+				{ "op": "remove", "id": "missing#0" },
+				{ "op": "move", "id": "missing#0", "after": null }
+			],
+			"final": [ { "id": "a#0", "text": "Keep", "excluded": false, "runs": [ [ 4, "typed" ] ] } ],
+			"moved": 0,
+			"errors": 5
+		},
+		{
+			"name": "an unknown anchor puts the unit last and is reported",
+			"start": [ { "id": "a#0", "text": "First", "excluded": false, "runs": [ [ 5, "typed" ] ] } ],
+			"ops": [ { "op": "insert", "id": "b#0", "after": "gone#0", "text": "Orphan", "excluded": false, "runs": [ [ 6, "unattributed" ] ] } ],
+			"final": [
+				{ "id": "a#0", "text": "First", "excluded": false, "runs": [ [ 5, "typed" ] ] },
+				{ "id": "b#0", "text": "Orphan", "excluded": false, "runs": [ [ 6, "unattributed" ] ] }
+			],
+			"moved": 0,
+			"errors": 1
+		}
+	]
+}

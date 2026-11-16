@@ -1,0 +1,6 @@
+# Keep LF line endings on every platform; PHPCS and the generated class map expect them.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.zip binary

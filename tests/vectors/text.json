@@ -1,0 +1,30 @@
+{
+	"description": "Shared vectors for the text rules in PHP (includes/Projection/Text.php) and TypeScript (src/projection/text.ts). Both must give the same code point and countable lengths.",
+	"cases": [
+		{ "name": "empty", "text": "", "codePoints": 0, "countable": 0 },
+		{ "name": "ASCII words", "text": "Hello, world.", "codePoints": 13, "countable": 12 },
+		{ "name": "ASCII whitespace and line controls", "text": "a\tb\nc\u000bd\fe\rf g", "codePoints": 13, "countable": 7 },
+		{ "name": "no-break and narrow no-break space", "text": "a\u00A0b\u202Fc", "codePoints": 5, "countable": 3 },
+		{ "name": "Unicode spaces and separators", "text": "a\u1680b\u2000c\u200Ad\u2028e\u2029f\u205Fg\u3000h", "codePoints": 15, "countable": 8 },
+		{ "name": "only whitespace", "text": " \u00A0\t\u3000", "codePoints": 4, "countable": 0 },
+		{ "name": "not whitespace: next line, byte order mark, zero-width space, soft hyphen", "text": "a\u0085b\uFEFFc\u200Bd\u00ADe", "codePoints": 9, "countable": 9 },
+		{ "name": "emoji outside the basic plane", "text": "\uD83D\uDE00 ok", "codePoints": 4, "countable": 3 },
+		{ "name": "emoji joined with a zero-width joiner", "text": "\uD83D\uDC69\u200D\uD83D\uDCBB", "codePoints": 3, "countable": 3 },
+		{ "name": "regional indicator flag", "text": "\uD83C\uDDF9\uD83C\uDDF7", "codePoints": 2, "countable": 2 },
+		{ "name": "combining acute accent (NFD stays NFD)", "text": "e\u0301", "codePoints": 2, "countable": 2 },
+		{ "name": "precomposed letter (NFC)", "text": "\u00E9", "codePoints": 1, "countable": 1 },
+		{ "name": "Turkish letters", "text": "\u00E7\u015F\u011F\u0131\u00F6\u00FC \u0130", "codePoints": 8, "countable": 7 },
+		{ "name": "CJK with an ideographic space", "text": "\u65E5\u672C\u3000\u8A9E", "codePoints": 4, "countable": 3 },
+		{ "name": "right-to-left script", "text": "\u05E9\u05DC\u05D5\u05DD \u05E2\u05D5\u05DC\u05DD", "codePoints": 9, "countable": 8 }
+	],
+	"normalise": [
+		{ "name": "line endings become line feeds", "text": "a\r\nb\rc\nd", "expected": "a\nb\nc\nd" },
+		{ "name": "no-break spaces become spaces", "text": "a\u00A0b", "expected": "a b" },
+		{ "name": "outer whitespace goes, inner whitespace stays", "text": "\u3000 \t a  b \u2028\n", "expected": "a  b" },
+		{ "name": "only whitespace becomes empty", "text": " \u00A0\r\n", "expected": "" },
+		{ "name": "look-alikes of whitespace stay", "text": "\u200Bword\uFEFF", "expected": "\u200Bword\uFEFF" }
+	],
+	"whitespaceDescription": "Code points (decimal) of the whole whitespace list, and look-alikes plus the neighbours of every range, which are not whitespace.",
+	"whitespace": [ 9, 10, 11, 12, 13, 32, 160, 5760, 8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201, 8202, 8232, 8233, 8239, 8287, 12288 ],
+	"notWhitespace": [ 8, 14, 31, 33, 97, 133, 159, 161, 173, 5759, 5761, 6158, 8191, 8203, 8231, 8234, 8238, 8240, 8286, 8288, 12287, 12289, 65279 ]
+}

@@ -1,0 +1,218 @@
+{
+	"description": "Shared vectors for the projectors in PHP (includes/Projection/Projector.php) and TypeScript (src/projection/project.ts). Inputs from the M0 spike (question 3), where both projectors and three browsers agreed on them.",
+	"cases": [
+		{
+			"name": "entities",
+			"html": "<!-- wp:paragraph -->\n<p>Fish &amp; chips &lt;3 &gt; &quot;q&quot; &#039;s&#039; &copy; &copy &notit; &#x1F600; &#128512; &nbsp;nb&nbsp;sp&#160;</p>\n<!-- /wp:paragraph -->",
+			"units": [
+				{ "id": "0#0", "text": "Fish & chips <3 > \"q\" 's' \u00A9 \u00A9 \u00ACit; \uD83D\uDE00 \uD83D\uDE00  nb sp", "excluded": false }
+			]
+		},
+		{
+			"name": "double-encoded entity",
+			"html": "<!-- wp:paragraph -->\n<p>Literal &amp;nbsp; and &amp;amp;</p>\n<!-- /wp:paragraph -->",
+			"units": [
+				{ "id": "0#0", "text": "Literal &nbsp; and &amp;", "excluded": false }
+			]
+		},
+		{
+			"name": "raw angle brackets",
+			"html": "<!-- wp:paragraph -->\n<p>a < b and c > d, 1<2</p>\n<!-- /wp:paragraph -->",
+			"units": [
+				{ "id": "0#0", "text": "a < b and c > d, 1<2", "excluded": false }
+			]
+		},
+		{
+			"name": "emoji",
+			"html": "<!-- wp:paragraph -->\n<p>Family \uD83D\uDC69\u200D\uD83D\uDC69\u200D\uD83D\uDC67\u200D\uD83D\uDC66 flag \uD83C\uDDF9\uD83C\uDDF7 thumbs \uD83D\uDC4D\uD83C\uDFFD keycap 1\uFE0F\u20E3</p>\n<!-- /wp:paragraph -->",
+			"units": [
+				{ "id": "0#0", "text": "Family \uD83D\uDC69\u200D\uD83D\uDC69\u200D\uD83D\uDC67\u200D\uD83D\uDC66 flag \uD83C\uDDF9\uD83C\uDDF7 thumbs \uD83D\uDC4D\uD83C\uDFFD keycap 1\uFE0F\u20E3", "excluded": false }
+			]
+		},
+		{
+			"name": "NFD and Turkish",
+			"html": "<!-- wp:paragraph -->\n<p>Cafe\u0301 and Caf\u00E9; \u0130stanbul \u0131\u0131 \u015E\u015F \u011E\u011F \u00C7\u00E7 \u00D6\u00F6 \u00DC\u00FC</p>\n<!-- /wp:paragraph -->",
+			"units": [
+				{ "id": "0#0", "text": "Cafe\u0301 and Caf\u00E9; \u0130stanbul \u0131\u0131 \u015E\u015F \u011E\u011F \u00C7\u00E7 \u00D6\u00F6 \u00DC\u00FC", "excluded": false }
+			]
+		},
+		{
+			"name": "RTL and CJK",
+			"html": "<!-- wp:paragraph -->\n<p>\u0645\u0631\u062D\u0628\u0627 \u0628\u0627\u0644\u0639\u0627\u0644\u0645 \u2014 \u65E5\u672C\u8A9E\u306E\u30C6\u30AD\u30B9\u30C8 \u2014 \uD55C\uAD6D\uC5B4</p>\n<!-- /wp:paragraph -->",
+			"units": [
+				{ "id": "0#0", "text": "\u0645\u0631\u062D\u0628\u0627 \u0628\u0627\u0644\u0639\u0627\u0644\u0645 \u2014 \u65E5\u672C\u8A9E\u306E\u30C6\u30AD\u30B9\u30C8 \u2014 \uD55C\uAD6D\uC5B4", "excluded": false }
+			]
+		},
+		{
+			"name": "line breaks",
+			"html": "<!-- wp:paragraph -->\n<p>One<br>Two<br/>Three<br />Four</br>Five</p>\n<!-- /wp:paragraph -->",
+			"units": [
+				{ "id": "0#0", "text": "One\nTwo\nThree\nFour\nFive", "excluded": false }
+			]
+		},
+		{
+			"name": "inline markup",
+			"html": "<!-- wp:paragraph -->\n<p><strong>Bold</strong> <em>it</em> <a href=\"https://example.com/?a=1&amp;b=2\">link</a> <code>x &lt; y</code> <kbd>Ctrl</kbd> <mark style=\"background-color:#ff0\" class=\"has-inline-color\">mark</mark> <s>strike</s> H<sub>2</sub>O x<sup>3</sup></p>\n<!-- /wp:paragraph -->",
+			"units": [
+				{ "id": "0#0", "text": "Bold it link x < y Ctrl mark strike H2O x3", "excluded": false }
+			]
+		},
+		{
+			"name": "comment inside text",
+			"html": "<!-- wp:paragraph -->\n<p>Before<!-- hidden -->after</p>\n<!-- /wp:paragraph -->",
+			"units": [
+				{ "id": "0#0", "text": "Beforeafter", "excluded": false }
+			]
+		},
+		{
+			"name": "whitespace oddities",
+			"html": "<!-- wp:paragraph -->\n<p>tab\there  two  spaces \u200Bzero-width\uFEFFbom soft\u00ADhyphen nel\u0085end</p>\n<!-- /wp:paragraph -->",
+			"units": [
+				{ "id": "0#0", "text": "tab\there  two  spaces \u200Bzero-width\uFEFFbom soft\u00ADhyphen nel\u0085end", "excluded": false }
+			]
+		},
+		{
+			"name": "CRLF inside text",
+			"html": "<!-- wp:paragraph -->\n<p>first line\r\nsecond line\rthird</p>\n<!-- /wp:paragraph -->",
+			"units": [
+				{ "id": "0#0", "text": "first line\nsecond line\nthird", "excluded": false }
+			]
+		},
+		{
+			"name": "empty and nbsp-only paragraphs",
+			"html": "<!-- wp:paragraph -->\n<p></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>&nbsp;</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p> \u00A0 </p>\n<!-- /wp:paragraph -->",
+			"units": []
+		},
+		{
+			"name": "malformed inline",
+			"html": "<!-- wp:paragraph -->\n<p>Unclosed <b>bold</p>\n<!-- /wp:paragraph -->",
+			"units": [
+				{ "id": "0#0", "text": "Unclosed bold", "excluded": false }
+			]
+		},
+		{
+			"name": "heading",
+			"html": "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">A heading</h2>\n<!-- /wp:heading -->",
+			"units": [
+				{ "id": "0#0", "text": "A heading", "excluded": false }
+			]
+		},
+		{
+			"name": "nested list",
+			"html": "<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Item one<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Nested item</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Item two</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->",
+			"units": [
+				{ "id": "0.0#0", "text": "Item one", "excluded": false },
+				{ "id": "0.0.0.0#0", "text": "Nested item", "excluded": false },
+				{ "id": "0.1#0", "text": "Item two", "excluded": false }
+			]
+		},
+		{
+			"name": "quote with citation (excluded)",
+			"html": "<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>Quoted text.</p>\n<!-- /wp:paragraph --><cite>Someone Famous</cite></blockquote>\n<!-- /wp:quote -->",
+			"units": [
+				{ "id": "0.0#0", "text": "Quoted text.", "excluded": true },
+				{ "id": "0#1", "text": "Someone Famous", "excluded": true }
+			]
+		},
+		{
+			"name": "pullquote (excluded)",
+			"html": "<!-- wp:pullquote -->\n<figure class=\"wp-block-pullquote\"><blockquote><p>Pulled.</p><cite>Who</cite></blockquote></figure>\n<!-- /wp:pullquote -->",
+			"units": [
+				{ "id": "0#0", "text": "Pulled.Who", "excluded": true }
+			]
+		},
+		{
+			"name": "code (excluded)",
+			"html": "<!-- wp:code -->\n<pre class=\"wp-block-code\"><code>if (a &lt; b) {\n  return;\n}</code></pre>\n<!-- /wp:code -->",
+			"units": [
+				{ "id": "0#0", "text": "if (a < b) {\n  return;\n}", "excluded": true }
+			]
+		},
+		{
+			"name": "preformatted leading newline (excluded)",
+			"html": "<!-- wp:preformatted -->\n<pre class=\"wp-block-preformatted\">\nLeading newline?\n  indented</pre>\n<!-- /wp:preformatted -->",
+			"units": [
+				{ "id": "0#0", "text": "Leading newline?\n  indented", "excluded": true }
+			]
+		},
+		{
+			"name": "verse",
+			"html": "<!-- wp:verse -->\n<pre class=\"wp-block-verse\">Roses are red,\nviolets are blue.</pre>\n<!-- /wp:verse -->",
+			"units": [
+				{ "id": "0#0", "text": "Roses are red,\nviolets are blue.", "excluded": false }
+			]
+		},
+		{
+			"name": "table with caption",
+			"html": "<!-- wp:table -->\n<figure class=\"wp-block-table\"><table><tbody><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></tbody></table><figcaption class=\"wp-element-caption\">Caption</figcaption></figure>\n<!-- /wp:table -->",
+			"units": [
+				{ "id": "0#0", "text": "abcdCaption", "excluded": false }
+			]
+		},
+		{
+			"name": "group and columns",
+			"html": "<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:columns -->\n<div class=\"wp-block-columns\"><!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:paragraph -->\n<p>Left column.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column -->\n\n<!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:paragraph -->\n<p>Right column.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns --></div>\n<!-- /wp:group -->",
+			"units": [
+				{ "id": "0.0.0.0#0", "text": "Left column.", "excluded": false },
+				{ "id": "0.0.1.0#0", "text": "Right column.", "excluded": false }
+			]
+		},
+		{
+			"name": "classic HTML without block delimiters",
+			"html": "<p>Classic <b>HTML</b> paragraph.</p>\n<p>Second classic paragraph.</p>",
+			"units": [
+				{ "id": "0#0", "text": "Classic HTML paragraph.\nSecond classic paragraph.", "excluded": false }
+			]
+		},
+		{
+			"name": "HTML block with script, style, noscript, textarea and svg (excluded)",
+			"html": "<!-- wp:html -->\n<div>Visible</div><script>var x = \"<p>not text</p>\";</script><style>.a{}</style><noscript>No script <b>bold</b></noscript><textarea>Area &amp; text</textarea><svg><title>Svg title</title><text>Svg text</text></svg>\n<!-- /wp:html -->",
+			"units": [
+				{ "id": "0#0", "text": "VisibleSvg text", "excluded": true }
+			]
+		},
+		{
+			"name": "shortcode (excluded)",
+			"html": "<!-- wp:shortcode -->\n[gallery ids=\"1,2\"]\n<!-- /wp:shortcode -->",
+			"units": [
+				{ "id": "0#0", "text": "[gallery ids=\"1,2\"]", "excluded": true }
+			]
+		},
+		{
+			"name": "image with caption",
+			"html": "<!-- wp:image -->\n<figure class=\"wp-block-image\"><img src=\"https://example.com/x.jpg\" alt=\"Alt text\"/><figcaption class=\"wp-element-caption\">Image caption</figcaption></figure>\n<!-- /wp:image -->",
+			"units": [
+				{ "id": "0#0", "text": "Image caption", "excluded": false }
+			]
+		},
+		{
+			"name": "buttons",
+			"html": "<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\">Click me</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->",
+			"units": [
+				{ "id": "0.0#0", "text": "Click me", "excluded": false }
+			]
+		},
+		{
+			"name": "details",
+			"html": "<!-- wp:details -->\n<details class=\"wp-block-details\"><summary>Summary line</summary><!-- wp:paragraph -->\n<p>Hidden content.</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->",
+			"units": [
+				{ "id": "0#0", "text": "Summary line", "excluded": false },
+				{ "id": "0.0#0", "text": "Hidden content.", "excluded": false }
+			]
+		},
+		{
+			"name": "footnote reference",
+			"html": "<!-- wp:paragraph -->\n<p>Claim<sup data-fn=\"7c1e\" class=\"fn\"><a href=\"#7c1e\" id=\"7c1e-link\">1</a></sup> made.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:footnotes /-->",
+			"units": [
+				{ "id": "0#0", "text": "Claim1 made.", "excluded": false }
+			]
+		},
+		{
+			"name": "HTML block with iframe, noembed, noframes, xmp and title (excluded)",
+			"html": "<!-- wp:html -->\n<p>Before</p><iframe>Frame &amp; text</iframe><noembed>No embed</noembed><noframes>No frames</noframes><xmp>Raw <b>xmp</b></xmp><title>Title &amp; text</title><p>After</p>\n<!-- /wp:html -->",
+			"units": [
+				{ "id": "0#0", "text": "BeforeAfter", "excluded": true }
+			]
+		}
+	]
+}

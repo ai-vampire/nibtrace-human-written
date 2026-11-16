@@ -1,0 +1,335 @@
+{
+	"note": "Shared by tests/php/TiersTest.php and tests/js/tiers.test.ts. The criteria here are fixtures, not criteria version 1.",
+	"counts": [
+		{
+			"name": "whitespace is not countable",
+			"units": [
+				{
+					"text": "Hello world",
+					"excluded": false,
+					"runs": [
+						[
+							11,
+							"typed"
+						]
+					]
+				}
+			],
+			"counts": {
+				"typed": 10,
+				"pasted": 0,
+				"unattributed": 0,
+				"unrecorded": 0
+			},
+			"excluded": 0
+		},
+		{
+			"name": "runs split one unit between origins",
+			"units": [
+				{
+					"text": "abc def",
+					"excluded": false,
+					"runs": [
+						[
+							3,
+							"typed"
+						],
+						[
+							4,
+							"pasted"
+						]
+					]
+				}
+			],
+			"counts": {
+				"typed": 3,
+				"pasted": 3,
+				"unattributed": 0,
+				"unrecorded": 0
+			},
+			"excluded": 0
+		},
+		{
+			"name": "excluded units count apart",
+			"units": [
+				{
+					"text": "code here",
+					"excluded": true,
+					"runs": [
+						[
+							9,
+							"typed"
+						]
+					]
+				},
+				{
+					"text": "Prose.",
+					"excluded": false,
+					"runs": [
+						[
+							6,
+							"unrecorded"
+						]
+					]
+				}
+			],
+			"counts": {
+				"typed": 0,
+				"pasted": 0,
+				"unattributed": 0,
+				"unrecorded": 6
+			},
+			"excluded": 8
+		},
+		{
+			"name": "code points, not UTF-16 units",
+			"units": [
+				{
+					"text": "a\ud83d\ude00b",
+					"excluded": false,
+					"runs": [
+						[
+							3,
+							"unattributed"
+						]
+					]
+				}
+			],
+			"counts": {
+				"typed": 0,
+				"pasted": 0,
+				"unattributed": 3,
+				"unrecorded": 0
+			},
+			"excluded": 0
+		},
+		{
+			"name": "the shared whitespace list",
+			"units": [
+				{
+					"text": "a\u00a0b\u2003c\u200b",
+					"excluded": false,
+					"runs": [
+						[
+							6,
+							"typed"
+						]
+					]
+				}
+			],
+			"counts": {
+				"typed": 4,
+				"pasted": 0,
+				"unattributed": 0,
+				"unrecorded": 0
+			},
+			"excluded": 0
+		},
+		{
+			"name": "no units",
+			"units": [],
+			"counts": {
+				"typed": 0,
+				"pasted": 0,
+				"unattributed": 0,
+				"unrecorded": 0
+			},
+			"excluded": 0
+		}
+	],
+	"tiers": [
+		{
+			"name": "no criteria in force",
+			"counts": {
+				"typed": 100,
+				"pasted": 0,
+				"unattributed": 0,
+				"unrecorded": 0
+			},
+			"changed": 1,
+			"criteria": null,
+			"signals": true,
+			"tier": null
+		},
+		{
+			"name": "no recorded change",
+			"counts": {
+				"typed": 100,
+				"pasted": 0,
+				"unattributed": 0,
+				"unrecorded": 0
+			},
+			"changed": 0,
+			"criteria": {
+				"version": 0,
+				"minCountable": 100,
+				"mostlyPercent": 80,
+				"humanPercent": 98
+			},
+			"signals": true,
+			"tier": null
+		},
+		{
+			"name": "no countable characters",
+			"counts": {
+				"typed": 0,
+				"pasted": 0,
+				"unattributed": 0,
+				"unrecorded": 0
+			},
+			"changed": 1,
+			"criteria": {
+				"version": 0,
+				"minCountable": 100,
+				"mostlyPercent": 80,
+				"humanPercent": 98
+			},
+			"signals": true,
+			"tier": "recorded"
+		},
+		{
+			"name": "below the minimum length",
+			"counts": {
+				"typed": 99,
+				"pasted": 0,
+				"unattributed": 0,
+				"unrecorded": 0
+			},
+			"changed": 1,
+			"criteria": {
+				"version": 0,
+				"minCountable": 100,
+				"mostlyPercent": 80,
+				"humanPercent": 98
+			},
+			"signals": true,
+			"tier": "recorded"
+		},
+		{
+			"name": "exactly the mostly share",
+			"counts": {
+				"typed": 80,
+				"pasted": 20,
+				"unattributed": 0,
+				"unrecorded": 0
+			},
+			"changed": 1,
+			"criteria": {
+				"version": 0,
+				"minCountable": 100,
+				"mostlyPercent": 80,
+				"humanPercent": 98
+			},
+			"signals": null,
+			"tier": "mostly_human_written"
+		},
+		{
+			"name": "just below the mostly share",
+			"counts": {
+				"typed": 79,
+				"pasted": 21,
+				"unattributed": 0,
+				"unrecorded": 0
+			},
+			"changed": 1,
+			"criteria": {
+				"version": 0,
+				"minCountable": 100,
+				"mostlyPercent": 80,
+				"humanPercent": 98
+			},
+			"signals": null,
+			"tier": "recorded"
+		},
+		{
+			"name": "human share with passing signals",
+			"counts": {
+				"typed": 98,
+				"pasted": 0,
+				"unattributed": 1,
+				"unrecorded": 1
+			},
+			"changed": 1,
+			"criteria": {
+				"version": 0,
+				"minCountable": 100,
+				"mostlyPercent": 80,
+				"humanPercent": 98
+			},
+			"signals": true,
+			"tier": "human_written"
+		},
+		{
+			"name": "human share, signals not computed",
+			"counts": {
+				"typed": 98,
+				"pasted": 0,
+				"unattributed": 1,
+				"unrecorded": 1
+			},
+			"changed": 1,
+			"criteria": {
+				"version": 0,
+				"minCountable": 100,
+				"mostlyPercent": 80,
+				"humanPercent": 98
+			},
+			"signals": null,
+			"tier": "mostly_human_written"
+		},
+		{
+			"name": "human share, signals fail",
+			"counts": {
+				"typed": 98,
+				"pasted": 0,
+				"unattributed": 1,
+				"unrecorded": 1
+			},
+			"changed": 1,
+			"criteria": {
+				"version": 0,
+				"minCountable": 100,
+				"mostlyPercent": 80,
+				"humanPercent": 98
+			},
+			"signals": false,
+			"tier": "mostly_human_written"
+		},
+		{
+			"name": "large counts compare exactly",
+			"counts": {
+				"typed": 9800,
+				"pasted": 199,
+				"unattributed": 1,
+				"unrecorded": 0
+			},
+			"changed": 3,
+			"criteria": {
+				"version": 0,
+				"minCountable": 100,
+				"mostlyPercent": 80,
+				"humanPercent": 98
+			},
+			"signals": true,
+			"tier": "human_written"
+		},
+		{
+			"name": "unrecorded text lowers the share",
+			"counts": {
+				"typed": 500,
+				"pasted": 0,
+				"unattributed": 0,
+				"unrecorded": 500
+			},
+			"changed": 1,
+			"criteria": {
+				"version": 0,
+				"minCountable": 100,
+				"mostlyPercent": 80,
+				"humanPercent": 98
+			},
+			"signals": true,
+			"tier": "recorded"
+		}
+	]
+}

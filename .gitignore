@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Generated assets
+plugin/written-by-human/build/
+spike/plugin/wbh-spike/build/
+
+# Local environment and test output
+.wp-env/
+.wp-env.override.json
+# Local sites, generated credentials and private writing samples
+.local/
+# Page snapshots written by the Playwright MCP tool
+.playwright-mcp/
+artifacts/
+test-results/
+playwright-report/
+
+# Tooling caches
+.phpunit.result.cache
+.eslintcache
+*.log
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Submission zips made by bin/build-zip.ps1
+dist/
