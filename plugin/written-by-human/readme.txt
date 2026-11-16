@@ -50,7 +50,7 @@ No. The plugin makes no external requests and needs no account. The records live
 
 = Who can see a record? =
 
-People who can edit a post see the facts of its record. The detailed change log is not shown to anyone in this version.
+People who can edit a post see the facts of its record. No screen shows the detailed change log in this version; to answer a personal data request, an administrator can export it with WP-CLI.
 
 = What happens to the records when I delete the plugin? =
 
