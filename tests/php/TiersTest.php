@@ -2,21 +2,21 @@
 /**
  * Tests for counting and judging tiers, with the vectors the TypeScript side shares.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Evidence\Criteria;
-use WrittenByHuman\Evidence\Facts;
-use WrittenByHuman\Evidence\Tiers;
+use Nibtrace\Evidence\Criteria;
+use Nibtrace\Evidence\Facts;
+use Nibtrace\Evidence\Tiers;
 
 /**
- * @covers \WrittenByHuman\Evidence\Tiers
- * @covers \WrittenByHuman\Evidence\Criteria
- * @covers \WrittenByHuman\Evidence\Facts::count
+ * @covers \Nibtrace\Evidence\Tiers
+ * @covers \Nibtrace\Evidence\Criteria
+ * @covers \Nibtrace\Evidence\Facts::count
  */
 final class TiersTest extends TestCase {
 

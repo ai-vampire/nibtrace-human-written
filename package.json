@@ -1,24 +1,24 @@
 {
-  "name": "written-by-human",
+  "name": "nibtrace-human-written",
   "private": true,
-  "description": "Development tooling for the Written by Human WordPress plugin.",
+  "description": "Development tooling for the Nibtrace WordPress plugin.",
   "license": "GPL-2.0-or-later",
   "scripts": {
-    "build": "wp-scripts build editor=./plugin/written-by-human/src/editor/index.tsx --output-path=plugin/written-by-human/build",
-    "start": "wp-scripts start editor=./plugin/written-by-human/src/editor/index.tsx --output-path=plugin/written-by-human/build",
+    "build": "wp-scripts build editor=./plugin/nibtrace-human-written/src/editor/index.tsx --output-path=plugin/nibtrace-human-written/build",
+    "start": "wp-scripts start editor=./plugin/nibtrace-human-written/src/editor/index.tsx --output-path=plugin/nibtrace-human-written/build",
     "env": "wp-env",
     "env:start": "wp-env start",
     "env:stop": "wp-env stop",
-    "format": "wp-scripts format plugin/written-by-human/src tests/js",
+    "format": "wp-scripts format plugin/nibtrace-human-written/src tests/js",
     "lint": "npm run lint:js && npm run lint:types && npm run lint:php",
-    "lint:js": "wp-scripts lint-js plugin/written-by-human/src tests/js tests/e2e playwright.config.ts",
+    "lint:js": "wp-scripts lint-js plugin/nibtrace-human-written/src tests/js tests/e2e playwright.config.ts",
     "lint:types": "tsc -p tsconfig.json && tsc -p tests/e2e/tsconfig.json",
     "lint:php": "composer run lint && composer run analyse",
     "test:js": "wp-scripts test-unit-js",
     "test:e2e": "playwright test",
-    "test:php": "wp-env run cli --env-cwd=wp-content/written-by-human-dev vendor/bin/phpunit -c tests/php/phpunit.xml.dist",
-    "test:php:multisite": "wp-env run cli --env-cwd=wp-content/written-by-human-dev vendor/bin/phpunit -c tests/php/phpunit-multisite.xml.dist",
-    "plugin-check": "wp-env run cli wp plugin check written-by-human"
+    "test:php": "wp-env run cli --env-cwd=wp-content/nibtrace-dev vendor/bin/phpunit -c tests/php/phpunit.xml.dist",
+    "test:php:multisite": "wp-env run cli --env-cwd=wp-content/nibtrace-dev vendor/bin/phpunit -c tests/php/phpunit-multisite.xml.dist",
+    "plugin-check": "wp-env run cli wp plugin check nibtrace-human-written"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

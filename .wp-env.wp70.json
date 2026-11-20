@@ -9,11 +9,11 @@
 		"WP_AUTO_UPDATE_CORE": false
 	},
 	"plugins": [
-		"./plugin/written-by-human"
+		"./plugin/nibtrace-human-written"
 	],
 	"mappings": {
-		"wp-content/written-by-human-dev/bin": "./bin",
-		"wp-content/written-by-human-dev/tests": "./tests",
-		"wp-content/written-by-human-dev/vendor": "./vendor"
+		"wp-content/nibtrace-dev/bin": "./bin",
+		"wp-content/nibtrace-dev/tests": "./tests",
+		"wp-content/nibtrace-dev/vendor": "./vendor"
 	}
 }

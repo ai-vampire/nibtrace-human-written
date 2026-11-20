@@ -2,20 +2,20 @@
 /**
  * Tests that the editor script loads only where writing is recorded.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Recording\EditorAssets;
-use WrittenByHuman\Settings\Settings;
+use Nibtrace\Recording\EditorAssets;
+use Nibtrace\Settings\Settings;
 
-use const WrittenByHuman\PLUGIN_FILE;
+use const Nibtrace\PLUGIN_FILE;
 
 /**
- * @covers \WrittenByHuman\Recording\EditorAssets
+ * @covers \Nibtrace\Recording\EditorAssets
  */
 final class EditorAssetsTest extends TestCase {
 
@@ -39,9 +39,9 @@ final class EditorAssetsTest extends TestCase {
 
 		$this->assertTrue( wp_script_is( EditorAssets::HANDLE, 'enqueued' ) );
 		$inline = implode( '', (array) wp_scripts()->get_data( EditorAssets::HANDLE, 'before' ) );
-		$this->assertStringContainsString( 'window.writtenByHuman = ', $inline );
+		$this->assertStringContainsString( 'window.nibtrace = ', $inline );
 		$this->assertStringContainsString( '"user":' . get_current_user_id(), $inline );
-		$this->assertStringContainsString( 'written-by-human/v1/', $inline );
+		$this->assertStringContainsString( 'nibtrace/v1/', $inline );
 		$this->assertStringContainsString( '"nonce":"', $inline );
 	}
 

@@ -2,17 +2,17 @@
 /**
  * Tests for the text rules against the vectors shared with the TypeScript tests.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Projection\Text;
+use Nibtrace\Projection\Text;
 
 /**
- * @covers \WrittenByHuman\Projection\Text
+ * @covers \Nibtrace\Projection\Text
  */
 final class TextTest extends TestCase {
 

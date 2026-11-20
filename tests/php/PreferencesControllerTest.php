@@ -1,23 +1,23 @@
 <?php
 /**
- * Tests for GET and PUT /written-by-human/v1/me/preferences.
+ * Tests for GET and PUT /nibtrace/v1/me/preferences.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Settings\Preferences;
-use WrittenByHuman\Settings\Settings;
+use Nibtrace\Settings\Preferences;
+use Nibtrace\Settings\Settings;
 
 /**
- * @covers \WrittenByHuman\Settings\PreferencesController
+ * @covers \Nibtrace\Settings\PreferencesController
  */
 final class PreferencesControllerTest extends TestCase {
 
-	private const ROUTE = '/written-by-human/v1/me/preferences';
+	private const ROUTE = '/nibtrace/v1/me/preferences';
 
 	public function set_up(): void {
 		parent::set_up();
@@ -75,7 +75,7 @@ final class PreferencesControllerTest extends TestCase {
 
 		$refused = $this->dispatch( 'PUT', array( 'recording' => true ) );
 		$this->assertSame( 400, $refused->get_status() );
-		$this->assertSame( 'written_by_human_notice_required', $refused->as_error()->get_error_code() );
+		$this->assertSame( 'nibtrace_notice_required', $refused->as_error()->get_error_code() );
 
 		$outdated = $this->dispatch(
 			'PUT',

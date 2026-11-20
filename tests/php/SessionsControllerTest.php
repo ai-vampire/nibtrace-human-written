@@ -2,21 +2,21 @@
 /**
  * Tests for the session routes and their permissions.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Recording\Payload;
-use WrittenByHuman\Settings\Preferences;
-use WrittenByHuman\Settings\Settings;
+use Nibtrace\Recording\Payload;
+use Nibtrace\Settings\Preferences;
+use Nibtrace\Settings\Settings;
 
 /**
- * @covers \WrittenByHuman\Recording\SessionsController
- * @covers \WrittenByHuman\Settings\PreferencesController::update_item
- * @covers \WrittenByHuman\Recording\RecordingFeature::close_sessions_of
+ * @covers \Nibtrace\Recording\SessionsController
+ * @covers \Nibtrace\Settings\PreferencesController::update_item
+ * @covers \Nibtrace\Recording\RecordingFeature::close_sessions_of
  */
 final class SessionsControllerTest extends TestCase {
 
@@ -57,11 +57,11 @@ final class SessionsControllerTest extends TestCase {
 		wp_set_current_user( $this->author );
 		$off = $this->start();
 		$this->assertSame( 403, $off->get_status() );
-		$this->assertSame( 'written_by_human_recording_off', $off->as_error()->get_error_code() );
+		$this->assertSame( 'nibtrace_recording_off', $off->as_error()->get_error_code() );
 
 		$this->turn_recording_on();
 		update_option( Settings::OPTION, array( 'post_types' => array( 'page' ) ) );
-		$this->assertSame( 'written_by_human_not_recorded', $this->start()->as_error()->get_error_code() );
+		$this->assertSame( 'nibtrace_not_recorded', $this->start()->as_error()->get_error_code() );
 
 		update_option( Settings::OPTION, array( 'post_types' => array( 'post' ) ) );
 		$started = $this->start();
@@ -197,7 +197,7 @@ final class SessionsControllerTest extends TestCase {
 	 * @param string $method HTTP method.
 	 */
 	private function post_raw( string $route, string $body, string $method = 'POST' ): \WP_REST_Response {
-		$request = new \WP_REST_Request( $method, '/written-by-human/v1' . $route );
+		$request = new \WP_REST_Request( $method, '/nibtrace/v1' . $route );
 		$request->set_header( 'Content-Type', 'application/json' );
 		$request->set_body( $body );
 

@@ -2,18 +2,18 @@
 /**
  * Tests for the full export of a user's writing record.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Privacy\ExportCommand;
-use WrittenByHuman\Settings\Preferences;
+use Nibtrace\Privacy\ExportCommand;
+use Nibtrace\Settings\Preferences;
 
 /**
- * @covers \WrittenByHuman\Privacy\ExportCommand::records
+ * @covers \Nibtrace\Privacy\ExportCommand::records
  */
 final class ExportCommandTest extends TestCase {
 

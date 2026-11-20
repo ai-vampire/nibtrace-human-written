@@ -9,7 +9,7 @@ import {
 	joinUnits,
 	pathIds,
 	projectParsed,
-} from '../../plugin/written-by-human/src/projection/project';
+} from '../../plugin/nibtrace-human-written/src/projection/project';
 import vectors from '../vectors/projection.json';
 
 describe( 'projector', () => {

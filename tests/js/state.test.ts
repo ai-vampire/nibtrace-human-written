@@ -6,12 +6,12 @@ import type {
 	Op,
 	Run,
 	StartUnit,
-} from '../../plugin/written-by-human/src/record/model';
+} from '../../plugin/nibtrace-human-written/src/record/model';
 import {
 	applyOp,
 	stateFromStart,
 	toRuns,
-} from '../../plugin/written-by-human/src/record/state';
+} from '../../plugin/nibtrace-human-written/src/record/state';
 import vectors from '../vectors/replay.json';
 
 describe( 'state', () => {

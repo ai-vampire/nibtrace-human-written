@@ -14,8 +14,8 @@ import {
 	writingRecord,
 } from './helpers';
 
-const SESSIONS = /\/written-by-human\/v1\/sessions(\?|$)/;
-const CLOSE = /\/written-by-human\/v1\/sessions\/\d+\/close/;
+const SESSIONS = /\/nibtrace\/v1\/sessions(\?|$)/;
+const CLOSE = /\/nibtrace\/v1\/sessions\/\d+\/close/;
 
 test( 'the writing record asks before recording and closes the session when turned off', async ( {
 	page,
@@ -72,7 +72,7 @@ test( 'the writing record asks before recording and closes the session when turn
 		await toggle.click();
 	}
 	await expect( settings ).toContainText( 'Recording is off.' );
-	await expectAccessible( page, '.wbhuman-writing-record-panel' );
+	await expectAccessible( page, '.nibtrace-writing-record-panel' );
 	await settings
 		.getByRole( 'button', { name: 'Open the writing record' } )
 		.click();
@@ -83,7 +83,7 @@ test( 'the writing record asks before recording and closes the session when turn
 		'Records the text you add and remove, and when, in short intervals, including text you delete later.'
 	);
 	expect( starts ).toBe( 0 );
-	await expectAccessible( page, '[id="written-by-human:writing-record"]' );
+	await expectAccessible( page, '[id="nibtrace:writing-record"]' );
 
 	const started = page.waitForResponse(
 		( response ) =>
@@ -93,7 +93,7 @@ test( 'the writing record asks before recording and closes the session when turn
 	await panel.getByRole( 'button', { name: 'Turn recording on' } ).click();
 	expect( ( await started ).status() ).toBe( 201 );
 	await expect( panel ).toContainText( 'Recording.' );
-	await expectAccessible( page, '[id="written-by-human:writing-record"]' );
+	await expectAccessible( page, '[id="nibtrace:writing-record"]' );
 
 	const closed = page.waitForResponse( ( response ) =>
 		CLOSE.test( response.url() )

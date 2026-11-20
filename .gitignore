@@ -3,7 +3,7 @@ node_modules/
 vendor/
 
 # Generated assets
-plugin/written-by-human/build/
+plugin/nibtrace-human-written/build/
 spike/plugin/wbh-spike/build/
 
 # Local environment and test output

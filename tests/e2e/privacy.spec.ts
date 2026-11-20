@@ -18,7 +18,7 @@ import {
 	writingRecord,
 } from './helpers';
 
-const SESSIONS = /\/written-by-human\/v1\/sessions(\?|$)/;
+const SESSIONS = /\/nibtrace\/v1\/sessions(\?|$)/;
 
 interface Writer {
 	readonly id: number;
@@ -63,7 +63,7 @@ test( 'a new author’s record is exported, erased and deleted with the account'
 		)
 	).toBeVisible( { timeout: 60_000 } );
 	const exported = JSON.stringify( await Promise.all( pages ) );
-	expect( exported ).toContain( 'written-by-human-sessions' );
+	expect( exported ).toContain( 'nibtrace-sessions' );
 	expect( exported ).toContain( `${ writer.id } &lt;200 &amp; more` );
 	expect( exported ).not.toContain( 'Written by me.' );
 
@@ -87,7 +87,7 @@ test( 'a new author’s record is exported, erased and deleted with the account'
 	let evidence = await rest< Evidence >(
 		page,
 		'GET',
-		`written-by-human/v1/posts/${ post.id }/evidence`
+		`nibtrace/v1/posts/${ post.id }/evidence`
 	);
 	expect( evidence.sessions ).toBe( 0 );
 	expect( evidence.deletions ).toHaveLength( 1 );
@@ -106,7 +106,7 @@ test( 'a new author’s record is exported, erased and deleted with the account'
 	evidence = await rest< Evidence >(
 		page,
 		'GET',
-		`written-by-human/v1/posts/${ post.id }/evidence`
+		`nibtrace/v1/posts/${ post.id }/evidence`
 	);
 	expect( evidence.sessions ).toBe( 0 );
 	expect( evidence.deletions ).toHaveLength( 2 );
@@ -191,7 +191,7 @@ async function writeWithRecording(
 	await expect( record ).toContainText(
 		'Records the text you add and remove, and when, in short intervals, including text you delete later.'
 	);
-	await expectAccessible( page, '[id="written-by-human:writing-record"]' );
+	await expectAccessible( page, '[id="nibtrace:writing-record"]' );
 
 	const started = page.waitForResponse(
 		( response ) =>

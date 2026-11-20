@@ -2,23 +2,23 @@
 /**
  * Tests for the data removal when the plugin is deleted.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Database\Schema;
-use WrittenByHuman\Database\SchemaError;
-use WrittenByHuman\Lifecycle\Uninstaller;
-use WrittenByHuman\Plugin;
-use WrittenByHuman\Recording\Integrity;
-use WrittenByHuman\Settings\Preferences;
-use WrittenByHuman\Settings\Settings;
+use Nibtrace\Database\Schema;
+use Nibtrace\Database\SchemaError;
+use Nibtrace\Lifecycle\Uninstaller;
+use Nibtrace\Plugin;
+use Nibtrace\Recording\Integrity;
+use Nibtrace\Settings\Preferences;
+use Nibtrace\Settings\Settings;
 
 /**
- * @covers \WrittenByHuman\Lifecycle\Uninstaller
+ * @covers \Nibtrace\Lifecycle\Uninstaller
  */
 final class UninstallerTest extends TestCase {
 

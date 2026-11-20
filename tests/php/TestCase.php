@@ -2,17 +2,17 @@
 /**
  * Base class for the plugin's tests.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Database\Schema;
-use WrittenByHuman\Plugin;
-use WrittenByHuman\Settings\Preferences;
-use WrittenByHuman\Settings\Settings;
+use Nibtrace\Database\Schema;
+use Nibtrace\Plugin;
+use Nibtrace\Settings\Preferences;
+use Nibtrace\Settings\Settings;
 
 /**
  * Shared helpers on top of the WordPress test case.
@@ -22,7 +22,7 @@ abstract class TestCase extends \WP_UnitTestCase {
 	/**
 	 * Basename of the plugin, as WordPress records it in the active plugin lists.
 	 */
-	protected const PLUGIN_BASENAME = 'written-by-human/written-by-human.php';
+	protected const PLUGIN_BASENAME = 'nibtrace-human-written/nibtrace-human-written.php';
 
 	/**
 	 * Returns WordPress's database object.

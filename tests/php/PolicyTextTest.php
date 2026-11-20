@@ -2,17 +2,17 @@
 /**
  * Tests for the suggested privacy policy text.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Privacy\PolicyText;
+use Nibtrace\Privacy\PolicyText;
 
 /**
- * @covers \WrittenByHuman\Privacy\PolicyText
+ * @covers \Nibtrace\Privacy\PolicyText
  */
 final class PolicyTextTest extends TestCase {
 

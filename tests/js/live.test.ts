@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	LiveText,
 	PUBLISH_INTERVAL_MS,
-} from '../../plugin/written-by-human/src/record/live';
-import type { StartUnit } from '../../plugin/written-by-human/src/record/model';
+} from '../../plugin/nibtrace-human-written/src/record/live';
+import type { StartUnit } from '../../plugin/nibtrace-human-written/src/record/model';
 
 function unit( text: string ): StartUnit {
 	return {

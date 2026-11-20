@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { InputTracker } from '../../plugin/written-by-human/src/record/input';
+import { InputTracker } from '../../plugin/nibtrace-human-written/src/record/input';
 
 /** One kana character, as an IME commits it. */
 const KANA = String.fromCodePoint( 0x304b );

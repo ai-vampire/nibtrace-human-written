@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseEvidence } from '../../plugin/written-by-human/src/evidence/api';
+import { parseEvidence } from '../../plugin/nibtrace-human-written/src/evidence/api';
 import {
 	formatDuration,
 	percent,
 	share,
 	tierText,
-} from '../../plugin/written-by-human/src/evidence/display';
-import { judgeTier } from '../../plugin/written-by-human/src/evidence/tiers';
+} from '../../plugin/nibtrace-human-written/src/evidence/display';
+import { judgeTier } from '../../plugin/nibtrace-human-written/src/evidence/tiers';
 
 /**
  * An answer of the evidence route.

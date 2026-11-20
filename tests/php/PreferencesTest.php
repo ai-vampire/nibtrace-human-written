@@ -2,17 +2,17 @@
 /**
  * Tests for the per-user preferences and the notice rules.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Settings\Preferences;
+use Nibtrace\Settings\Preferences;
 
 /**
- * @covers \WrittenByHuman\Settings\Preferences
+ * @covers \Nibtrace\Settings\Preferences
  */
 final class PreferencesTest extends TestCase {
 
@@ -46,7 +46,7 @@ final class PreferencesTest extends TestCase {
 		$result = $this->preferences()->update( $this->user_id, array( 'recording' => true ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'written_by_human_notice_required', $result->get_error_code() );
+		$this->assertSame( 'nibtrace_notice_required', $result->get_error_code() );
 		$this->assertFalse( $this->preferences()->get( $this->user_id )['recording'] );
 	}
 
@@ -77,7 +77,7 @@ final class PreferencesTest extends TestCase {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'written_by_human_notice_outdated', $result->get_error_code() );
+		$this->assertSame( 'nibtrace_notice_outdated', $result->get_error_code() );
 		$this->assertNull( $this->preferences()->get( $this->user_id )['notices']['recording'] );
 	}
 
@@ -90,12 +90,12 @@ final class PreferencesTest extends TestCase {
 			)
 		);
 		$this->assertWPError( $without_recording );
-		$this->assertSame( 'written_by_human_recording_required', $without_recording->get_error_code() );
+		$this->assertSame( 'nibtrace_recording_required', $without_recording->get_error_code() );
 
 		$this->turn_recording_on();
 		$without_notice = $this->preferences()->update( $this->user_id, array( 'rhythm' => true ) );
 		$this->assertWPError( $without_notice );
-		$this->assertSame( 'written_by_human_notice_required', $without_notice->get_error_code() );
+		$this->assertSame( 'nibtrace_notice_required', $without_notice->get_error_code() );
 
 		$this->preferences()->update(
 			$this->user_id,

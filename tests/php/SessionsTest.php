@@ -2,25 +2,25 @@
 /**
  * Tests for the session service: start with origins, batches in order, close.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Projection\Projector;
-use WrittenByHuman\Projection\Text;
-use WrittenByHuman\Recording\Chain;
-use WrittenByHuman\Recording\Payload;
-use WrittenByHuman\Recording\Replay;
-use WrittenByHuman\Recording\Sessions;
-use WrittenByHuman\Recording\Store;
+use Nibtrace\Projection\Projector;
+use Nibtrace\Projection\Text;
+use Nibtrace\Recording\Chain;
+use Nibtrace\Recording\Payload;
+use Nibtrace\Recording\Replay;
+use Nibtrace\Recording\Sessions;
+use Nibtrace\Recording\Store;
 
 /**
- * @covers \WrittenByHuman\Recording\Sessions
- * @covers \WrittenByHuman\Recording\Store
- * @covers \WrittenByHuman\Recording\Chain
+ * @covers \Nibtrace\Recording\Sessions
+ * @covers \Nibtrace\Recording\Store
+ * @covers \Nibtrace\Recording\Chain
  */
 final class SessionsTest extends TestCase {
 
@@ -118,7 +118,7 @@ final class SessionsTest extends TestCase {
 
 		$early = $sessions->append( $session, $second, self::NOW + 1 );
 		$this->assertWPError( $early );
-		$this->assertSame( 'written_by_human_batch_out_of_order', $early->get_error_code() );
+		$this->assertSame( 'nibtrace_batch_out_of_order', $early->get_error_code() );
 		$this->assertSame( 1, $early->get_error_data()['expected'] ?? null );
 
 		$stored = $sessions->append( $session, $first, self::NOW + 2 );
@@ -131,7 +131,7 @@ final class SessionsTest extends TestCase {
 
 		$conflict = $sessions->append( $session, $this->batch( 1, array( $this->insert( 'c9#0', null, 'Other', array( array( 5, 'typed' ) ) ) ) ), self::NOW + 4 );
 		$this->assertWPError( $conflict );
-		$this->assertSame( 'written_by_human_batch_conflict', $conflict->get_error_code() );
+		$this->assertSame( 'nibtrace_batch_conflict', $conflict->get_error_code() );
 
 		$next = $sessions->append( $session, $second, self::NOW + 5 );
 		$this->assertIsArray( $next );
@@ -146,7 +146,7 @@ final class SessionsTest extends TestCase {
 		$result = $sessions->append( $this->session( $id ), $this->batch( 1, array( $this->insert( 'c1#0', null, 'Late', array( array( 4, 'typed' ) ) ) ) ), self::NOW + 2 );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'written_by_human_session_closed', $result->get_error_code() );
+		$this->assertSame( 'nibtrace_session_closed', $result->get_error_code() );
 	}
 
 	public function test_a_close_that_overtakes_a_batch_leaves_the_session_open(): void {
@@ -156,7 +156,7 @@ final class SessionsTest extends TestCase {
 		$result = $sessions->close( $this->session( $id ), 1, null, self::NOW + 1 );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'written_by_human_batches_missing', $result->get_error_code() );
+		$this->assertSame( 'nibtrace_batches_missing', $result->get_error_code() );
 		$this->assertSame( 0, $result->get_error_data()['stored_last_seq'] ?? null );
 		$this->assertNull( $this->session( $id )['ended_at'] );
 	}
@@ -180,7 +180,7 @@ final class SessionsTest extends TestCase {
 		$result = $sessions->append( $session, $this->batch( 1, array( $this->insert( 'c1#0', null, str_repeat( 'x', 300 ), array( array( 300, 'typed' ) ) ) ) ), self::NOW + 1 );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'written_by_human_record_full', $result->get_error_code() );
+		$this->assertSame( 'nibtrace_record_full', $result->get_error_code() );
 	}
 
 	public function test_a_start_that_would_pass_the_record_limit_is_refused(): void {
@@ -189,7 +189,7 @@ final class SessionsTest extends TestCase {
 		$result = $sessions->start( $this->post_id, $this->user_id, $this->paragraph( str_repeat( 'Long text. ', 10 ) ), 1, self::NOW );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'written_by_human_record_full', $result->get_error_code() );
+		$this->assertSame( 'nibtrace_record_full', $result->get_error_code() );
 		$this->assertSame( array(), $this->store()->sessions_of_post( $this->post_id ), 'No session is created.' );
 	}
 
@@ -197,7 +197,7 @@ final class SessionsTest extends TestCase {
 		$result = $this->sessions()->start( $this->post_id, $this->user_id, str_repeat( 'x', Sessions::MAX_CONTENT_BYTES + 1 ), 1, self::NOW );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'written_by_human_content_too_large', $result->get_error_code() );
+		$this->assertSame( 'nibtrace_content_too_large', $result->get_error_code() );
 	}
 
 	public function test_a_batch_whose_ops_do_not_fit_the_session_is_refused_and_not_stored(): void {
@@ -215,7 +215,7 @@ final class SessionsTest extends TestCase {
 		$result = $sessions->append( $this->session( $id ), $this->batch( 1, array( $bad ) ), self::NOW + 1000 );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'written_by_human_batch_invalid', $result->get_error_code() );
+		$this->assertSame( 'nibtrace_batch_invalid', $result->get_error_code() );
 		$this->assertNull( $this->store()->batch( $id, 1 ) );
 	}
 
@@ -241,7 +241,7 @@ final class SessionsTest extends TestCase {
 		$result = $sessions->append( $this->session( $id ), $forged, self::NOW + 1000 );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'written_by_human_batch_invalid', $result->get_error_code() );
+		$this->assertSame( 'nibtrace_batch_invalid', $result->get_error_code() );
 	}
 
 	public function test_moved_text_cannot_be_typed_when_the_session_never_held_typed_text(): void {

@@ -5,11 +5,11 @@ import type {
 	Counts,
 	Criteria,
 	UnitWithRuns,
-} from '../../plugin/written-by-human/src/evidence/tiers';
+} from '../../plugin/nibtrace-human-written/src/evidence/tiers';
 import {
 	countOrigins,
 	judgeTier,
-} from '../../plugin/written-by-human/src/evidence/tiers';
+} from '../../plugin/nibtrace-human-written/src/evidence/tiers';
 
 interface Vectors {
 	counts: Array< {

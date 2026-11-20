@@ -2,29 +2,29 @@
 /**
  * Tests for the background integrity checks.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Projection\Projector;
-use WrittenByHuman\Recording\Deletions;
-use WrittenByHuman\Recording\Integrity;
-use WrittenByHuman\Recording\Payload;
-use WrittenByHuman\Recording\RecordingFeature;
-use WrittenByHuman\Recording\Replay;
-use WrittenByHuman\Recording\Sessions;
-use WrittenByHuman\Recording\Store;
+use Nibtrace\Projection\Projector;
+use Nibtrace\Recording\Deletions;
+use Nibtrace\Recording\Integrity;
+use Nibtrace\Recording\Payload;
+use Nibtrace\Recording\RecordingFeature;
+use Nibtrace\Recording\Replay;
+use Nibtrace\Recording\Sessions;
+use Nibtrace\Recording\Store;
 
 /**
- * @covers \WrittenByHuman\Recording\Integrity
- * @covers \WrittenByHuman\Recording\Store::sessions_to_check
- * @covers \WrittenByHuman\Recording\Store::record_check
- * @covers \WrittenByHuman\Recording\Store::checks_of_post
- * @covers \WrittenByHuman\Recording\RecordingFeature::schedule_integrity_checks
- * @covers \WrittenByHuman\Recording\RecordingFeature::unschedule_integrity_checks
+ * @covers \Nibtrace\Recording\Integrity
+ * @covers \Nibtrace\Recording\Store::sessions_to_check
+ * @covers \Nibtrace\Recording\Store::record_check
+ * @covers \Nibtrace\Recording\Store::checks_of_post
+ * @covers \Nibtrace\Recording\RecordingFeature::schedule_integrity_checks
+ * @covers \Nibtrace\Recording\RecordingFeature::unschedule_integrity_checks
  */
 final class IntegrityTest extends TestCase {
 

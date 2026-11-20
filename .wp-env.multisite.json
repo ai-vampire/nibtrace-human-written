@@ -11,7 +11,7 @@
 	},
 	"plugins": [],
 	"mappings": {
-		"wp-content/plugins/written-by-human": "./plugin/written-by-human",
-		"wp-content/written-by-human-dev/bin": "./bin"
+		"wp-content/plugins/nibtrace-human-written": "./plugin/nibtrace-human-written",
+		"wp-content/nibtrace-dev/bin": "./bin"
 	}
 }

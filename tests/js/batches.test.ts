@@ -7,19 +7,19 @@ import {
 	packBatches,
 	splitOp,
 	splitSample,
-} from '../../plugin/written-by-human/src/record/batches';
+} from '../../plugin/nibtrace-human-written/src/record/batches';
 import type {
 	Op,
 	Run,
 	Sample,
-} from '../../plugin/written-by-human/src/record/model';
-import { emptyCounts } from '../../plugin/written-by-human/src/record/model';
-import type { RecordState } from '../../plugin/written-by-human/src/record/state';
+} from '../../plugin/nibtrace-human-written/src/record/model';
+import { emptyCounts } from '../../plugin/nibtrace-human-written/src/record/model';
+import type { RecordState } from '../../plugin/nibtrace-human-written/src/record/state';
 import {
 	applyOp,
 	stateFromStart,
 	toRuns,
-} from '../../plugin/written-by-human/src/record/state';
+} from '../../plugin/nibtrace-human-written/src/record/state';
 
 function sample( ops: Op[], t = 1763200000000 ): Sample {
 	return { t, ops, ev: { ...emptyCounts(), pasteEvents: 1 } };

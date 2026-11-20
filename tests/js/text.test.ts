@@ -8,7 +8,7 @@ import {
 	countableLength,
 	isWhitespace,
 	normaliseText,
-} from '../../plugin/written-by-human/src/projection/text';
+} from '../../plugin/nibtrace-human-written/src/projection/text';
 import vectors from '../vectors/text.json';
 
 describe( 'text rules', () => {

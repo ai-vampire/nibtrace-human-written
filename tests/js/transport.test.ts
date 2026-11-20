@@ -1,21 +1,21 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { Sample } from '../../plugin/written-by-human/src/record/model';
-import { emptyCounts } from '../../plugin/written-by-human/src/record/model';
-import type { KeyValueStorage } from '../../plugin/written-by-human/src/record/outbox';
+import type { Sample } from '../../plugin/nibtrace-human-written/src/record/model';
+import { emptyCounts } from '../../plugin/nibtrace-human-written/src/record/model';
+import type { KeyValueStorage } from '../../plugin/nibtrace-human-written/src/record/outbox';
 import {
 	installKey,
 	Outbox,
-} from '../../plugin/written-by-human/src/record/outbox';
+} from '../../plugin/nibtrace-human-written/src/record/outbox';
 import type {
 	SessionApi,
 	TransportEvents,
-} from '../../plugin/written-by-human/src/record/transport';
+} from '../../plugin/nibtrace-human-written/src/record/transport';
 import {
 	sendLeftover,
 	SessionTransport,
 	verdictOf,
-} from '../../plugin/written-by-human/src/record/transport';
+} from '../../plugin/nibtrace-human-written/src/record/transport';
 
 class MemoryStorage implements KeyValueStorage {
 	readonly items = new Map< string, string >();
@@ -101,18 +101,15 @@ describe( 'verdictOf', () => {
 	it.each( [
 		[ { code: 'fetch_error' }, 'retry' ],
 		[ { code: 'offline_error' }, 'retry' ],
-		[ restError( 'written_by_human_storage_failed', 500 ), 'retry' ],
+		[ restError( 'nibtrace_storage_failed', 500 ), 'retry' ],
 		[ restError( 'rest_cookie_invalid_nonce', 403 ), 'retry' ],
 		[ restError( 'rest_not_logged_in', 401 ), 'retry' ],
-		[ restError( 'written_by_human_session_closed', 409 ), 'session-over' ],
-		[ restError( 'written_by_human_session_broken', 409 ), 'session-over' ],
-		[ restError( 'written_by_human_no_session', 404 ), 'session-over' ],
-		[ restError( 'written_by_human_batch_conflict', 409 ), 'session-over' ],
-		[ restError( 'written_by_human_batch_invalid', 400 ), 'session-over' ],
-		[
-			restError( 'written_by_human_batch_too_large', 413 ),
-			'session-over',
-		],
+		[ restError( 'nibtrace_session_closed', 409 ), 'session-over' ],
+		[ restError( 'nibtrace_session_broken', 409 ), 'session-over' ],
+		[ restError( 'nibtrace_no_session', 404 ), 'session-over' ],
+		[ restError( 'nibtrace_batch_conflict', 409 ), 'session-over' ],
+		[ restError( 'nibtrace_batch_invalid', 400 ), 'session-over' ],
+		[ restError( 'nibtrace_batch_too_large', 413 ), 'session-over' ],
 		[ restError( 'some_other_client_error', 400 ), 'session-over' ],
 		[ 'not an object', 'retry' ],
 	] )( 'maps %j to %s', ( error, kind ) => {
@@ -120,14 +117,14 @@ describe( 'verdictOf', () => {
 	} );
 
 	it( 'stops for answers that recording cannot continue past', () => {
+		expect( verdictOf( restError( 'nibtrace_record_full', 409 ) ) ).toEqual(
+			{ kind: 'stop', reason: 'record-full' }
+		);
 		expect(
-			verdictOf( restError( 'written_by_human_record_full', 409 ) )
+			verdictOf( restError( 'nibtrace_content_too_large', 413 ) )
 		).toEqual( { kind: 'stop', reason: 'record-full' } );
 		expect(
-			verdictOf( restError( 'written_by_human_content_too_large', 413 ) )
-		).toEqual( { kind: 'stop', reason: 'record-full' } );
-		expect(
-			verdictOf( restError( 'written_by_human_recording_off', 403 ) )
+			verdictOf( restError( 'nibtrace_recording_off', 403 ) )
 		).toEqual( { kind: 'stop', reason: 'recording-off' } );
 		expect( verdictOf( restError( 'rest_forbidden', 403 ) ) ).toEqual( {
 			kind: 'stop',
@@ -138,13 +135,13 @@ describe( 'verdictOf', () => {
 	it( 'resends from the sequence number the server expects', () => {
 		expect(
 			verdictOf(
-				restError( 'written_by_human_batch_out_of_order', 409, {
+				restError( 'nibtrace_batch_out_of_order', 409, {
 					expected: 3,
 				} )
 			)
 		).toEqual( { kind: 'resend', from: 3 } );
 		expect(
-			verdictOf( restError( 'written_by_human_batch_out_of_order', 409 ) )
+			verdictOf( restError( 'nibtrace_batch_out_of_order', 409 ) )
 		).toEqual( { kind: 'session-over' } );
 	} );
 } );
@@ -172,7 +169,7 @@ describe( 'SessionTransport', () => {
 		await vi.waitFor( () =>
 			expect( log.log ).toContain( 'sending:retrying' )
 		);
-		expect( storage.getItem( 'wbhuman:outbox:i:1:2:3:5' ) ).not.toBeNull();
+		expect( storage.getItem( 'nibtrace:outbox:i:1:2:3:5' ) ).not.toBeNull();
 
 		await vi.advanceTimersByTimeAsync( 1_000 );
 		await transport.send();
@@ -184,13 +181,13 @@ describe( 'SessionTransport', () => {
 		expect( bodies[ 0 ] ).toBe( bodies[ 1 ] );
 		expect( log.log ).toContain( 'sending:ok' );
 		expect( transport.pending ).toBe( 0 );
-		expect( storage.getItem( 'wbhuman:outbox:i:1:2:3:5' ) ).toBeNull();
+		expect( storage.getItem( 'nibtrace:outbox:i:1:2:3:5' ) ).toBeNull();
 	} );
 
 	it( 'drops batches the server already has and goes on from the one it expects', async () => {
 		const api = fakeApi( [
 			'ok',
-			restError( 'written_by_human_batch_out_of_order', 409, {
+			restError( 'nibtrace_batch_out_of_order', 409, {
 				expected: 3,
 			} ),
 		] );
@@ -216,9 +213,7 @@ describe( 'SessionTransport', () => {
 
 	it( 'ends the session when the server takes no more of its batches', async () => {
 		const storage = new MemoryStorage();
-		const api = fakeApi( [
-			restError( 'written_by_human_session_closed', 409 ),
-		] );
+		const api = fakeApi( [ restError( 'nibtrace_session_closed', 409 ) ] );
 		const log = events();
 		const transport = new SessionTransport(
 			5,
@@ -237,9 +232,7 @@ describe( 'SessionTransport', () => {
 	} );
 
 	it( 'stops when the record is full', async () => {
-		const api = fakeApi( [
-			restError( 'written_by_human_record_full', 409 ),
-		] );
+		const api = fakeApi( [ restError( 'nibtrace_record_full', 409 ) ] );
 		const log = events();
 		const transport = new SessionTransport(
 			5,
@@ -318,7 +311,7 @@ describe( 'SessionTransport', () => {
 		);
 		transport.add( [ sample( 'One' ) ] );
 		transport.add( [ sample( 'Two' ) ] );
-		expect( storage.getItem( 'wbhuman:outbox:i:1:2:3:5' ) ).not.toBeNull();
+		expect( storage.getItem( 'nibtrace:outbox:i:1:2:3:5' ) ).not.toBeNull();
 
 		transport.discard();
 		answer();
@@ -410,9 +403,7 @@ describe( 'sendLeftover', () => {
 		expect(
 			await sendLeftover(
 				outbox.leftovers()[ 0 ]!,
-				fakeApi( [
-					restError( 'written_by_human_session_closed', 409 ),
-				] ),
+				fakeApi( [ restError( 'nibtrace_session_closed', 409 ) ] ),
 				outbox
 			)
 		).toBe( 'done' );
@@ -422,17 +413,13 @@ describe( 'sendLeftover', () => {
 
 describe( 'installKey', () => {
 	it( 'tells installs on one origin apart and stays the same for one install', () => {
-		const a = installKey(
-			'http://example.test/a/wp-json/written-by-human/v1/'
-		);
-		const b = installKey(
-			'http://example.test/b/wp-json/written-by-human/v1/'
-		);
+		const a = installKey( 'http://example.test/a/wp-json/nibtrace/v1/' );
+		const b = installKey( 'http://example.test/b/wp-json/nibtrace/v1/' );
 
 		expect( a ).toMatch( /^[0-9a-f]{8}$/ );
 		expect( a ).not.toBe( b );
 		expect(
-			installKey( 'http://example.test/a/wp-json/written-by-human/v1/' )
+			installKey( 'http://example.test/a/wp-json/nibtrace/v1/' )
 		).toBe( a );
 	} );
 } );
@@ -441,16 +428,16 @@ describe( 'Outbox', () => {
 	it( 'lists only the sessions of this post, oldest first, and removes unreadable entries', () => {
 		const storage = new MemoryStorage();
 		storage.setItem(
-			'wbhuman:outbox:i:1:2:3:9',
+			'nibtrace:outbox:i:1:2:3:9',
 			JSON.stringify( { v: 1, batches: [ { seq: 1, body: '{}' } ] } )
 		);
 		storage.setItem(
-			'wbhuman:outbox:i:1:2:3:4',
+			'nibtrace:outbox:i:1:2:3:4',
 			JSON.stringify( { v: 1, batches: [ { seq: 5, body: '{}' } ] } )
 		);
-		storage.setItem( 'wbhuman:outbox:i:1:2:3:7', 'not json' );
+		storage.setItem( 'nibtrace:outbox:i:1:2:3:7', 'not json' );
 		storage.setItem(
-			'wbhuman:outbox:i:1:2:30:1',
+			'nibtrace:outbox:i:1:2:30:1',
 			JSON.stringify( { v: 1, batches: [ { seq: 1, body: '{}' } ] } )
 		);
 
@@ -459,8 +446,10 @@ describe( 'Outbox', () => {
 		expect( leftovers.map( ( leftover ) => leftover.session ) ).toEqual( [
 			4, 9,
 		] );
-		expect( storage.getItem( 'wbhuman:outbox:i:1:2:3:7' ) ).toBeNull();
-		expect( storage.getItem( 'wbhuman:outbox:i:1:2:30:1' ) ).not.toBeNull();
+		expect( storage.getItem( 'nibtrace:outbox:i:1:2:3:7' ) ).toBeNull();
+		expect(
+			storage.getItem( 'nibtrace:outbox:i:1:2:30:1' )
+		).not.toBeNull();
 	} );
 
 	it( 'clears every queue of this post and nothing else', () => {
@@ -468,13 +457,13 @@ describe( 'Outbox', () => {
 		const outbox = new Outbox( storage, 'i', 1, 2, 3 );
 		outbox.save( 4, [ { seq: 1, body: '{}' } ] );
 		outbox.save( 9, [ { seq: 2, body: '{}' } ] );
-		storage.setItem( 'wbhuman:outbox:i:1:2:30:1', 'another post' );
+		storage.setItem( 'nibtrace:outbox:i:1:2:30:1', 'another post' );
 		storage.setItem( 'unrelated', 'kept' );
 
 		outbox.clear();
 
 		expect( [ ...storage.items.keys() ] ).toEqual( [
-			'wbhuman:outbox:i:1:2:30:1',
+			'nibtrace:outbox:i:1:2:30:1',
 			'unrelated',
 		] );
 	} );

@@ -2,18 +2,18 @@
 /**
  * Tests for the settings screen and its link on the Plugins screen.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Settings\SettingsPage;
-use WrittenByHuman\Settings\Settings;
+use Nibtrace\Settings\SettingsPage;
+use Nibtrace\Settings\Settings;
 
 /**
- * @covers \WrittenByHuman\Settings\SettingsPage
+ * @covers \Nibtrace\Settings\SettingsPage
  */
 final class SettingsPageTest extends TestCase {
 
@@ -57,13 +57,13 @@ final class SettingsPageTest extends TestCase {
 
 		$html = $this->render();
 
-		$this->assertStringContainsString( 'Welcome to Written by Human', $html );
+		$this->assertStringContainsString( 'Welcome to Nibtrace', $html );
 		$this->assertStringContainsString( 'value="' . SettingsPage::DISMISS_ACTION . '"', $html );
 		$this->assertStringNotContainsString( 'badge', strtolower( $html ), 'No badge question before the badge exists (decision W16).' );
 
 		$this->settings()->dismiss_welcome();
 
-		$this->assertStringNotContainsString( 'Welcome to Written by Human', $this->render() );
+		$this->assertStringNotContainsString( 'Welcome to Nibtrace', $this->render() );
 	}
 
 	public function test_only_administrators_with_a_valid_nonce_dismiss_the_welcome_card(): void {

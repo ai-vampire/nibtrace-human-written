@@ -2,26 +2,26 @@
 /**
  * Tests for the evidence route.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Evidence\AuthorNote;
-use WrittenByHuman\Evidence\Criteria;
-use WrittenByHuman\Evidence\EvidenceController;
-use WrittenByHuman\Projection\Projector;
-use WrittenByHuman\Recording\Deletions;
-use WrittenByHuman\Recording\Payload;
-use WrittenByHuman\Recording\Replay;
-use WrittenByHuman\Recording\Sessions;
-use WrittenByHuman\Recording\Store;
-use WrittenByHuman\Settings\Settings;
+use Nibtrace\Evidence\AuthorNote;
+use Nibtrace\Evidence\Criteria;
+use Nibtrace\Evidence\EvidenceController;
+use Nibtrace\Projection\Projector;
+use Nibtrace\Recording\Deletions;
+use Nibtrace\Recording\Payload;
+use Nibtrace\Recording\Replay;
+use Nibtrace\Recording\Sessions;
+use Nibtrace\Recording\Store;
+use Nibtrace\Settings\Settings;
 
 /**
- * @covers \WrittenByHuman\Evidence\EvidenceController
+ * @covers \Nibtrace\Evidence\EvidenceController
  */
 final class EvidenceControllerTest extends TestCase {
 
@@ -148,14 +148,14 @@ final class EvidenceControllerTest extends TestCase {
 		$response = $this->get();
 
 		$this->assertSame( 404, $response->get_status() );
-		$this->assertSame( 'written_by_human_not_recorded', $response->as_error()->get_error_code() );
+		$this->assertSame( 'nibtrace_not_recorded', $response->as_error()->get_error_code() );
 	}
 
 	/**
 	 * Requests the evidence of the test post.
 	 */
 	private function get(): \WP_REST_Response {
-		return rest_get_server()->dispatch( new \WP_REST_Request( 'GET', '/written-by-human/v1/posts/' . $this->post_id . '/evidence' ) );
+		return rest_get_server()->dispatch( new \WP_REST_Request( 'GET', '/nibtrace/v1/posts/' . $this->post_id . '/evidence' ) );
 	}
 
 	/**

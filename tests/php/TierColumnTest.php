@@ -2,24 +2,24 @@
 /**
  * Tests for the writing record column of the posts lists.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Evidence\Criteria;
-use WrittenByHuman\Evidence\Facts;
-use WrittenByHuman\Evidence\TierColumn;
-use WrittenByHuman\Projection\Projector;
-use WrittenByHuman\Recording\Replay;
-use WrittenByHuman\Settings\Settings;
+use Nibtrace\Evidence\Criteria;
+use Nibtrace\Evidence\Facts;
+use Nibtrace\Evidence\TierColumn;
+use Nibtrace\Projection\Projector;
+use Nibtrace\Recording\Replay;
+use Nibtrace\Settings\Settings;
 
 /**
- * @covers \WrittenByHuman\Evidence\TierColumn
- * @covers \WrittenByHuman\Evidence\Tiers::label
- * @covers \WrittenByHuman\Recording\Store::posts_with_sessions_among
+ * @covers \Nibtrace\Evidence\TierColumn
+ * @covers \Nibtrace\Evidence\Tiers::label
+ * @covers \Nibtrace\Recording\Store::posts_with_sessions_among
  */
 final class TierColumnTest extends TestCase {
 

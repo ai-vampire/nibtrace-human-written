@@ -2,21 +2,21 @@
 /**
  * Tests for activation, upgrades on load, and new and deleted network sites.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Database\Schema;
-use WrittenByHuman\Database\SchemaError;
-use WrittenByHuman\Lifecycle\SiteLifecycle;
-use WrittenByHuman\Settings\Preferences;
-use WrittenByHuman\Settings\Settings;
+use Nibtrace\Database\Schema;
+use Nibtrace\Database\SchemaError;
+use Nibtrace\Lifecycle\SiteLifecycle;
+use Nibtrace\Settings\Preferences;
+use Nibtrace\Settings\Settings;
 
 /**
- * @covers \WrittenByHuman\Lifecycle\SiteLifecycle
+ * @covers \Nibtrace\Lifecycle\SiteLifecycle
  */
 final class SiteLifecycleTest extends TestCase {
 

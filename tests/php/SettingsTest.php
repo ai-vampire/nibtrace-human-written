@@ -2,17 +2,17 @@
 /**
  * Tests for the site settings.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Settings\Settings;
+use Nibtrace\Settings\Settings;
 
 /**
- * @covers \WrittenByHuman\Settings\Settings
+ * @covers \Nibtrace\Settings\Settings
  */
 final class SettingsTest extends TestCase {
 

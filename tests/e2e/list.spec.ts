@@ -40,7 +40,7 @@ test( 'the posts and pages lists show which posts have a writing record', async 
 	await expect(
 		cell( page, unrecorded ).locator( '[aria-hidden="true"]' )
 	).toHaveText( '—' );
-	await expectAccessible( page, '.column-wbhuman_record' );
+	await expectAccessible( page, '.column-nibtrace_record' );
 
 	await page.goto(
 		`/wp-admin/edit.php?post_type=page&s=${ encodeURIComponent( title ) }`
@@ -81,5 +81,5 @@ async function draft(
  * @param postId Post.
  */
 function cell( page: Page, postId: number ) {
-	return page.locator( `#post-${ postId } td.column-wbhuman_record` );
+	return page.locator( `#post-${ postId } td.column-nibtrace_record` );
 }

@@ -7,7 +7,7 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Frame, Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { countOrigins as countUnits } from '../../plugin/written-by-human/src/evidence/tiers';
+import { countOrigins as countUnits } from '../../plugin/nibtrace-human-written/src/evidence/tiers';
 
 /**
  * The axe rules of WCAG 2.2 levels A and AA, which the plugin's interface meets (PLAN.md
@@ -40,7 +40,7 @@ export interface OpenEditor {
 	readonly start: StartUnit[];
 }
 
-const SESSIONS_ROUTE = /\/written-by-human\/v1\/sessions(\?|$)/;
+const SESSIONS_ROUTE = /\/nibtrace\/v1\/sessions(\?|$)/;
 
 /**
  * Calls the REST API as the logged-in user of the page.
@@ -84,7 +84,7 @@ export async function setRecording( page: Page, on: boolean ): Promise< void > {
 	await rest(
 		page,
 		'PUT',
-		'written-by-human/v1/me/preferences',
+		'nibtrace/v1/me/preferences',
 		on
 			? { accept_recording_notice: 1, recording: true }
 			: { recording: false }
@@ -214,7 +214,7 @@ export async function expectStatus(
  * @param page Page.
  */
 export function writingRecord( page: Page ) {
-	return page.locator( '[id="written-by-human:writing-record"]' );
+	return page.locator( '[id="nibtrace:writing-record"]' );
 }
 
 /**
@@ -243,10 +243,7 @@ export async function openWritingRecord( page: Page ): Promise< void > {
 			}
 		 ).wp.data
 			.dispatch( 'core/interface' )
-			.enableComplementaryArea(
-				'core',
-				'written-by-human/writing-record'
-			);
+			.enableComplementaryArea( 'core', 'nibtrace/writing-record' );
 	} );
 	await writingRecord( page ).waitFor();
 }
@@ -351,17 +348,17 @@ export async function copyFromOutside(
 ): Promise< void > {
 	await page.evaluate( ( value ) => {
 		const field = document.createElement( 'textarea' );
-		field.id = 'wbhuman-e2e-clipboard';
+		field.id = 'nibtrace-e2e-clipboard';
 		field.value = value;
 		field.style.cssText =
 			'position:fixed;left:8px;top:8px;width:240px;height:60px;z-index:200000';
 		document.body.append( field );
 	}, text );
-	await page.locator( '#wbhuman-e2e-clipboard' ).focus();
+	await page.locator( '#nibtrace-e2e-clipboard' ).focus();
 	await page.keyboard.press( 'ControlOrMeta+A' );
 	await page.keyboard.press( 'ControlOrMeta+C' );
 	await page.evaluate( () =>
-		document.getElementById( 'wbhuman-e2e-clipboard' )?.remove()
+		document.getElementById( 'nibtrace-e2e-clipboard' )?.remove()
 	);
 }
 

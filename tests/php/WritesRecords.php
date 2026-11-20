@@ -2,19 +2,19 @@
 /**
  * Records written the way the editor writes them, for the tests that need a record to exist.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Projection\Projector;
-use WrittenByHuman\Recording\Deletions;
-use WrittenByHuman\Recording\Payload;
-use WrittenByHuman\Recording\Replay;
-use WrittenByHuman\Recording\Sessions;
-use WrittenByHuman\Recording\Store;
+use Nibtrace\Projection\Projector;
+use Nibtrace\Recording\Deletions;
+use Nibtrace\Recording\Payload;
+use Nibtrace\Recording\Replay;
+use Nibtrace\Recording\Sessions;
+use Nibtrace\Recording\Store;
 
 /**
  * Starts sessions and types paragraphs into them through the session service.

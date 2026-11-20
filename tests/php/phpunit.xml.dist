@@ -10,7 +10,7 @@
 	convertDeprecationsToExceptions="true"
 >
 	<testsuites>
-		<testsuite name="written-by-human">
+		<testsuite name="nibtrace">
 			<directory suffix="Test.php">.</directory>
 		</testsuite>
 	</testsuites>

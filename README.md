@@ -1,4 +1,4 @@
-# Written by Human
+# Nibtrace – Human-Written Proof of Authorship
 
 A WordPress plugin that records how a post is written in the block editor and shows the
 measured facts: how much of the saved text was typed in the editor, how much was pasted, how
@@ -13,7 +13,7 @@ the tools that build and test it. It is updated with every release. License: GPL
 
 | Path | Content |
 |---|---|
-| `plugin/written-by-human/` | The plugin: PHP classes in `includes/`, one folder per feature, and the editor script's TypeScript in `src/` |
+| `plugin/nibtrace-human-written/` | The plugin: PHP classes in `includes/`, one folder per feature, and the editor script's TypeScript in `src/` |
 | `tests/php/` | PHPUnit tests, run in wp-env on a single site and on a network |
 | `tests/js/` | Vitest unit tests of the editor script |
 | `tests/e2e/` | Playwright end-to-end tests in Chromium, Firefox and WebKit, with axe accessibility checks |
@@ -33,8 +33,8 @@ npm ci
 npm run build
 ```
 
-`npm run build` compiles `plugin/written-by-human/src/editor/index.tsx` with
-`@wordpress/scripts` into `plugin/written-by-human/build/editor.js`.
+`npm run build` compiles `plugin/nibtrace-human-written/src/editor/index.tsx` with
+`@wordpress/scripts` into `plugin/nibtrace-human-written/build/editor.js`.
 
 ## Testing
 
@@ -53,10 +53,10 @@ npm run plugin-check         # Plugin Check
 
 WordPress 7.0 with PHP 8.1 runs from `.wp-env.wp70.json` on port 8886: pass
 `--config=.wp-env.wp70.json` to `wp-env start` and `wp-env run`, and run the end-to-end tests
-there with the environment variable `WBHUMAN_E2E_BASE_URL=http://localhost:8886`.
+there with the environment variable `NIBTRACE_E2E_BASE_URL=http://localhost:8886`.
 
 In every wp-env site the plugin folder is the source tree itself (a Docker bind mount). Test
-an uninstall with `wp plugin uninstall written-by-human --skip-delete`; without
+an uninstall with `wp plugin uninstall nibtrace-human-written --skip-delete`; without
 `--skip-delete`, or with `wp plugin delete`, WordPress deletes the source files.
 
 ## The release zip
@@ -65,5 +65,5 @@ an uninstall with `wp plugin uninstall written-by-human --skip-delete`; without
 pwsh bin/build-zip.ps1
 ```
 
-It builds the editor script and writes `dist/written-by-human-<version>.zip`: the plugin folder
+It builds the editor script and writes `dist/nibtrace-human-written-<version>.zip`: the plugin folder
 with its built script, without the TypeScript source and the development files.

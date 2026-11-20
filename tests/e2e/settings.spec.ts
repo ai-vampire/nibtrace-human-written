@@ -7,9 +7,9 @@ import { expect, test } from '@playwright/test';
 import { expectAccessible } from './helpers';
 
 test( 'the welcome card goes for good once dismissed', async ( { page } ) => {
-	await page.goto( '/wp-admin/options-general.php?page=written-by-human' );
+	await page.goto( '/wp-admin/options-general.php?page=nibtrace' );
 	const card = page.getByRole( 'heading', {
-		name: 'Welcome to Written by Human',
+		name: 'Welcome to Nibtrace',
 	} );
 
 	// A site where an earlier run dismissed it shows the form only.
@@ -19,7 +19,7 @@ test( 'the welcome card goes for good once dismissed', async ( { page } ) => {
 			0
 		);
 		await page.getByRole( 'button', { name: 'Got it' } ).click();
-		await page.waitForURL( /page=written-by-human/ );
+		await page.waitForURL( /page=nibtrace/ );
 		await expect( card ).toBeHidden();
 	}
 

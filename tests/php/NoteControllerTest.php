@@ -2,25 +2,25 @@
 /**
  * Tests for the author note of a post.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Evidence\AuthorNote;
-use WrittenByHuman\Projection\Projector;
-use WrittenByHuman\Recording\Deletions;
-use WrittenByHuman\Recording\Payload;
-use WrittenByHuman\Recording\Replay;
-use WrittenByHuman\Recording\Sessions;
-use WrittenByHuman\Recording\Store;
-use WrittenByHuman\Settings\Settings;
+use Nibtrace\Evidence\AuthorNote;
+use Nibtrace\Projection\Projector;
+use Nibtrace\Recording\Deletions;
+use Nibtrace\Recording\Payload;
+use Nibtrace\Recording\Replay;
+use Nibtrace\Recording\Sessions;
+use Nibtrace\Recording\Store;
+use Nibtrace\Settings\Settings;
 
 /**
- * @covers \WrittenByHuman\Evidence\NoteController
- * @covers \WrittenByHuman\Evidence\AuthorNote
+ * @covers \Nibtrace\Evidence\NoteController
+ * @covers \Nibtrace\Evidence\AuthorNote
  */
 final class NoteControllerTest extends TestCase {
 
@@ -107,7 +107,7 @@ final class NoteControllerTest extends TestCase {
 		$response = $this->put( 'A note.' );
 
 		$this->assertSame( 404, $response->get_status() );
-		$this->assertSame( 'written_by_human_not_recorded', $response->as_error()->get_error_code() );
+		$this->assertSame( 'nibtrace_not_recorded', $response->as_error()->get_error_code() );
 	}
 
 	public function test_the_note_stays_when_the_record_is_deleted(): void {
@@ -128,7 +128,7 @@ final class NoteControllerTest extends TestCase {
 	 * @param string $note Note.
 	 */
 	private function put( string $note ): \WP_REST_Response {
-		$request = new \WP_REST_Request( 'PUT', '/written-by-human/v1/posts/' . $this->post_id . '/note' );
+		$request = new \WP_REST_Request( 'PUT', '/nibtrace/v1/posts/' . $this->post_id . '/note' );
 		$request->set_param( 'note', $note );
 
 		return rest_get_server()->dispatch( $request );

@@ -2,19 +2,19 @@
 /**
  * Tests for deleting a user's writing records with their account.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Privacy\AccountDeletion;
+use Nibtrace\Privacy\AccountDeletion;
 
 /**
- * @covers \WrittenByHuman\Privacy\AccountDeletion
- * @covers \WrittenByHuman\Privacy\PrivacyFeature
- * @covers \WrittenByHuman\Recording\Store::users_without_account
+ * @covers \Nibtrace\Privacy\AccountDeletion
+ * @covers \Nibtrace\Privacy\PrivacyFeature
+ * @covers \Nibtrace\Recording\Store::users_without_account
  */
 final class AccountDeletionTest extends TestCase {
 

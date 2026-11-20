@@ -2,26 +2,26 @@
 /**
  * Tests for the facts of saved content.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Evidence\Facts;
-use WrittenByHuman\Projection\Projector;
-use WrittenByHuman\Recording\Deletions;
-use WrittenByHuman\Recording\Payload;
-use WrittenByHuman\Recording\Replay;
-use WrittenByHuman\Recording\Sessions;
-use WrittenByHuman\Recording\Store;
+use Nibtrace\Evidence\Facts;
+use Nibtrace\Projection\Projector;
+use Nibtrace\Recording\Deletions;
+use Nibtrace\Recording\Payload;
+use Nibtrace\Recording\Replay;
+use Nibtrace\Recording\Sessions;
+use Nibtrace\Recording\Store;
 
 /**
- * @covers \WrittenByHuman\Evidence\Facts
- * @covers \WrittenByHuman\Evidence\EvidenceFeature::forget_facts_of
- * @covers \WrittenByHuman\Recording\RecordingFeature::delete_record_of
- * @covers \WrittenByHuman\Recording\Store::delete_post_record
+ * @covers \Nibtrace\Evidence\Facts
+ * @covers \Nibtrace\Evidence\EvidenceFeature::forget_facts_of
+ * @covers \Nibtrace\Recording\RecordingFeature::delete_record_of
+ * @covers \Nibtrace\Recording\Store::delete_post_record
  */
 final class FactsTest extends TestCase {
 

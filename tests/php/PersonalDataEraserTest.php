@@ -2,23 +2,23 @@
 /**
  * Tests for the writing record in WordPress's personal data erasure.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Evidence\Facts;
-use WrittenByHuman\Privacy\PersonalDataEraser;
-use WrittenByHuman\Projection\Projector;
-use WrittenByHuman\Recording\Replay;
-use WrittenByHuman\Settings\Preferences;
+use Nibtrace\Evidence\Facts;
+use Nibtrace\Privacy\PersonalDataEraser;
+use Nibtrace\Projection\Projector;
+use Nibtrace\Recording\Replay;
+use Nibtrace\Settings\Preferences;
 
 /**
- * @covers \WrittenByHuman\Privacy\PersonalDataEraser
- * @covers \WrittenByHuman\Recording\Store::posts_of_user
- * @covers \WrittenByHuman\Settings\Preferences::delete
+ * @covers \Nibtrace\Privacy\PersonalDataEraser
+ * @covers \Nibtrace\Recording\Store::posts_of_user
+ * @covers \Nibtrace\Settings\Preferences::delete
  */
 final class PersonalDataEraserTest extends TestCase {
 
@@ -50,7 +50,7 @@ final class PersonalDataEraserTest extends TestCase {
 		$erasers = apply_filters( 'wp_privacy_personal_data_erasers', array() );
 
 		$this->assertArrayHasKey( PersonalDataEraser::ID, $erasers );
-		$this->assertSame( 'Written by Human writing record', $erasers[ PersonalDataEraser::ID ]['eraser_friendly_name'] );
+		$this->assertSame( 'Nibtrace writing record', $erasers[ PersonalDataEraser::ID ]['eraser_friendly_name'] );
 		$this->assertIsCallable( $erasers[ PersonalDataEraser::ID ]['callback'] );
 	}
 

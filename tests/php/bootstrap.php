@@ -4,13 +4,13 @@
  *
  * Run the tests through wp-env (npm run test:php), where WP_TESTS_DIR is set.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-$written_by_human_tests_dir = getenv( 'WP_TESTS_DIR' );
-if ( false === $written_by_human_tests_dir || '' === $written_by_human_tests_dir ) {
+$nibtrace_tests_dir = getenv( 'WP_TESTS_DIR' );
+if ( false === $nibtrace_tests_dir || '' === $nibtrace_tests_dir ) {
 	fwrite( STDERR, "WP_TESTS_DIR is not set. Run the tests through wp-env: npm run test:php\n" );
 	exit( 1 );
 }
@@ -18,16 +18,16 @@ if ( false === $written_by_human_tests_dir || '' === $written_by_human_tests_dir
 define( 'WP_TESTS_PHPUNIT_POLYFILLS_PATH', dirname( __DIR__, 2 ) . '/vendor/yoast/phpunit-polyfills' );
 define( 'WP_TESTS_CONFIG_FILE_PATH', __DIR__ . '/wp-tests-config.php' );
 
-require_once $written_by_human_tests_dir . '/includes/functions.php';
+require_once $nibtrace_tests_dir . '/includes/functions.php';
 
 tests_add_filter(
 	'muplugins_loaded',
 	static function (): void {
-		require WP_PLUGIN_DIR . '/written-by-human/written-by-human.php';
+		require WP_PLUGIN_DIR . '/nibtrace-human-written/nibtrace-human-written.php';
 	}
 );
 
-require $written_by_human_tests_dir . '/includes/bootstrap.php';
+require $nibtrace_tests_dir . '/includes/bootstrap.php';
 
 require_once __DIR__ . '/TestCase.php';
 require_once __DIR__ . '/WritesRecords.php';

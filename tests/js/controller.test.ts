@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { RecordDeletion } from '../../plugin/written-by-human/src/record/controller';
-import { RecordingController } from '../../plugin/written-by-human/src/record/controller';
-import { isRecordingOn } from '../../plugin/written-by-human/src/record/preferences';
+import type { RecordDeletion } from '../../plugin/nibtrace-human-written/src/record/controller';
+import { RecordingController } from '../../plugin/nibtrace-human-written/src/record/controller';
+import { isRecordingOn } from '../../plugin/nibtrace-human-written/src/record/preferences';
 import type {
 	Recorder,
 	RecorderStatus,
-} from '../../plugin/written-by-human/src/record/recorder';
+} from '../../plugin/nibtrace-human-written/src/record/recorder';
 
-vi.mock( '../../plugin/written-by-human/src/record/preferences', () => ( {
+vi.mock( '../../plugin/nibtrace-human-written/src/record/preferences', () => ( {
 	isRecordingOn: vi.fn( async () => true ),
 	setRecording: vi.fn( async ( on: boolean ) => on ),
 } ) );

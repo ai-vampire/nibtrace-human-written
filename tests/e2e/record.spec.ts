@@ -14,7 +14,7 @@ import {
 	writingRecord,
 } from './helpers';
 
-const SESSIONS = /\/written-by-human\/v1\/sessions(\?|$)/;
+const SESSIONS = /\/nibtrace\/v1\/sessions(\?|$)/;
 
 test.beforeEach( async ( { page } ) => {
 	await setRecording( page, true );
@@ -95,11 +95,11 @@ test( 'deleting one’s record asks first, keeps the focus, and recording goes o
 	await expect( record ).toContainText(
 		'Part of the record was deleted by its author'
 	);
-	await expectAccessible( page, '[id="written-by-human:writing-record"]' );
+	await expectAccessible( page, '[id="nibtrace:writing-record"]' );
 	const evidence = await rest< { sessions: number; deletions: unknown[] } >(
 		page,
 		'GET',
-		`written-by-human/v1/posts/${ postId }/evidence`
+		`nibtrace/v1/posts/${ postId }/evidence`
 	);
 	expect( evidence.deletions ).toHaveLength( 1 );
 	expect( evidence.sessions ).toBe( 1 );

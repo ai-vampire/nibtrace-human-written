@@ -1,6 +1,6 @@
 {
-	"name": "written-by-human/written-by-human-dev",
-	"description": "Development tooling for the Written by Human WordPress plugin. Nothing here ships with the plugin.",
+	"name": "nibtrace/nibtrace-human-written-dev",
+	"description": "Development tooling for the Nibtrace WordPress plugin. Nothing here ships with the plugin.",
 	"type": "project",
 	"license": "GPL-2.0-or-later",
 	"require-dev": {

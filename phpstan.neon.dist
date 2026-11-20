@@ -7,8 +7,8 @@ parameters:
 	scanFiles:
 		- tests/phpstan/wp-cli-stubs.php
 	paths:
-		- plugin/written-by-human
+		- plugin/nibtrace-human-written
 		- bin
 	excludePaths:
 		analyseAndScan:
-			- plugin/written-by-human/build (?)
+			- plugin/nibtrace-human-written/build (?)

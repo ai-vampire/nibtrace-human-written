@@ -2,14 +2,14 @@
 <#
 .SYNOPSIS
     Builds the plugin zip for wordpress.org: the plugin folder only, with the production build
-    of the editor script, under a top folder named written-by-human. The script's TypeScript
+    of the editor script, under a top folder named nibtrace-human-written. The script's TypeScript
     source is in the public repository that the readme links (decision W18), not in the zip.
 
 .DESCRIPTION
     Refuses to build from uncommitted changes in the plugin folder (pass -AllowDirty to build
     anyway, never for a submission), checks that the class map is current and that the version
     in the plugin header matches the readme's stable tag, runs the production build, and writes
-    dist/written-by-human-<version>.zip with forward-slash entry names.
+    dist/nibtrace-human-written-<version>.zip with forward-slash entry names.
 
 .EXAMPLE
     pwsh bin/build-zip.ps1
@@ -22,12 +22,12 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
 $root   = Split-Path -Parent $PSScriptRoot
-$plugin = Join-Path $root 'plugin/written-by-human'
-$slug   = 'written-by-human'
+$plugin = Join-Path $root 'plugin/nibtrace-human-written'
+$slug   = 'nibtrace-human-written'
 
 Push-Location $root
 try {
-    $changes = git status --porcelain -- 'plugin/written-by-human'
+    $changes = git status --porcelain -- 'plugin/nibtrace-human-written'
     if ($LASTEXITCODE -ne 0) { throw 'git status failed.' }
     if ($changes -and -not $AllowDirty) {
         throw "The plugin folder has uncommitted changes; commit them first:`n$($changes -join "`n")"

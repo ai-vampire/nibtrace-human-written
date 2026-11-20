@@ -2,26 +2,26 @@
 /**
  * Tests for deleting one's own record of a post.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Projection\Projector;
-use WrittenByHuman\Recording\Deletions;
-use WrittenByHuman\Recording\Payload;
-use WrittenByHuman\Recording\Replay;
-use WrittenByHuman\Recording\Sessions;
-use WrittenByHuman\Recording\Store;
-use WrittenByHuman\Settings\Settings;
+use Nibtrace\Projection\Projector;
+use Nibtrace\Recording\Deletions;
+use Nibtrace\Recording\Payload;
+use Nibtrace\Recording\Replay;
+use Nibtrace\Recording\Sessions;
+use Nibtrace\Recording\Store;
+use Nibtrace\Settings\Settings;
 
 /**
- * @covers \WrittenByHuman\Recording\RecordController
- * @covers \WrittenByHuman\Recording\Deletions
- * @covers \WrittenByHuman\Recording\Store::delete_user_sessions_of_post
- * @covers \WrittenByHuman\Recording\Store::count_user_sessions_of_post
+ * @covers \Nibtrace\Recording\RecordController
+ * @covers \Nibtrace\Recording\Deletions
+ * @covers \Nibtrace\Recording\Store::delete_user_sessions_of_post
+ * @covers \Nibtrace\Recording\Store::count_user_sessions_of_post
  */
 final class RecordControllerTest extends TestCase {
 
@@ -86,7 +86,7 @@ final class RecordControllerTest extends TestCase {
 		$response = $this->delete();
 
 		$this->assertSame( 404, $response->get_status() );
-		$this->assertSame( 'written_by_human_no_record', $response->as_error()->get_error_code() );
+		$this->assertSame( 'nibtrace_no_record', $response->as_error()->get_error_code() );
 		$this->assertCount( 1, $this->store()->sessions_of_post( $this->post_id ), 'Someone else\'s session is never deleted.' );
 	}
 
@@ -168,12 +168,12 @@ final class RecordControllerTest extends TestCase {
 		wp_set_current_user( $this->author );
 		$this->delete();
 
-		$request = new \WP_REST_Request( 'POST', '/written-by-human/v1/sessions/' . $session . '/batches' );
+		$request = new \WP_REST_Request( 'POST', '/nibtrace/v1/sessions/' . $session . '/batches' );
 		$request->set_body( '{"seq":1,"samples":[]}' );
 		$response = rest_get_server()->dispatch( $request );
 
 		$this->assertSame( 404, $response->get_status() );
-		$this->assertSame( 'written_by_human_no_session', $response->as_error()->get_error_code(), 'The recorder starts a new session on this answer.' );
+		$this->assertSame( 'nibtrace_no_session', $response->as_error()->get_error_code(), 'The recorder starts a new session on this answer.' );
 	}
 
 	public function test_a_record_stays_deletable_after_its_post_type_stops_being_recorded(): void {
@@ -203,7 +203,7 @@ final class RecordControllerTest extends TestCase {
 	 * Asks to delete the current user's record of the test post.
 	 */
 	private function delete(): \WP_REST_Response {
-		return rest_get_server()->dispatch( new \WP_REST_Request( 'DELETE', '/written-by-human/v1/posts/' . $this->post_id . '/record' ) );
+		return rest_get_server()->dispatch( new \WP_REST_Request( 'DELETE', '/nibtrace/v1/posts/' . $this->post_id . '/record' ) );
 	}
 
 	/**

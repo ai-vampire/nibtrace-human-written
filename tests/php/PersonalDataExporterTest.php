@@ -2,20 +2,20 @@
 /**
  * Tests for the writing record in WordPress's personal data export.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Privacy\PersonalDataExporter;
-use WrittenByHuman\Settings\Preferences;
+use Nibtrace\Privacy\PersonalDataExporter;
+use Nibtrace\Settings\Preferences;
 
 /**
- * @covers \WrittenByHuman\Privacy\PersonalDataExporter
- * @covers \WrittenByHuman\Recording\Store::sessions_of_user
- * @covers \WrittenByHuman\Settings\Preferences::has_stored
+ * @covers \Nibtrace\Privacy\PersonalDataExporter
+ * @covers \Nibtrace\Recording\Store::sessions_of_user
+ * @covers \Nibtrace\Settings\Preferences::has_stored
  */
 final class PersonalDataExporterTest extends TestCase {
 
@@ -39,7 +39,7 @@ final class PersonalDataExporterTest extends TestCase {
 		$exporters = apply_filters( 'wp_privacy_personal_data_exporters', array() );
 
 		$this->assertArrayHasKey( PersonalDataExporter::ID, $exporters );
-		$this->assertSame( 'Written by Human writing record', $exporters[ PersonalDataExporter::ID ]['exporter_friendly_name'] );
+		$this->assertSame( 'Nibtrace writing record', $exporters[ PersonalDataExporter::ID ]['exporter_friendly_name'] );
 		$this->assertIsCallable( $exporters[ PersonalDataExporter::ID ]['callback'] );
 	}
 
@@ -71,14 +71,14 @@ final class PersonalDataExporterTest extends TestCase {
 		$result = $this->exporter()->export( $this->author->user_email, 1 );
 
 		$this->assertTrue( $result['done'] );
-		$this->assertSame( array( 'written-by-human-preferences', 'written-by-human-sessions', 'written-by-human-sessions' ), array_column( $result['data'], 'group_id' ), 'No change log is exported.' );
+		$this->assertSame( array( 'nibtrace-preferences', 'nibtrace-sessions', 'nibtrace-sessions' ), array_column( $result['data'], 'group_id' ), 'No change log is exported.' );
 
 		$preferences = $this->shown( $result['data'][0] );
 		$this->assertSame( 'On', $preferences['Recording'] );
 		$this->assertMatchesRegularExpression( '/^Version 1, accepted \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/', $preferences['Recording notice'] );
 		$this->assertSame( 'Not accepted', $preferences['Rhythm notice'] );
 
-		$this->assertSame( 'written-by-human-session-' . $session['id'], $result['data'][1]['item_id'] );
+		$this->assertSame( 'nibtrace-session-' . $session['id'], $result['data'][1]['item_id'] );
 		$this->assertSame(
 			array(
 				'Post'                     => 'Notes <200 & "more" %ab (post ' . $titled . ')',
@@ -111,7 +111,7 @@ final class PersonalDataExporterTest extends TestCase {
 		$this->assertCount( PersonalDataExporter::SESSIONS_PER_PAGE, $first['data'] );
 		$this->assertTrue( $second['done'] );
 		$this->assertCount( 1, $second['data'] );
-		$this->assertSame( array( 'written-by-human-sessions' ), array_unique( array_column( $first['data'], 'group_id' ) ) );
+		$this->assertSame( array( 'nibtrace-sessions' ), array_unique( array_column( $first['data'], 'group_id' ) ) );
 	}
 
 	public function test_durations_read_in_hours_minutes_and_seconds(): void {

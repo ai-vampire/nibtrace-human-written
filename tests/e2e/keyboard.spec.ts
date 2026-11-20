@@ -14,7 +14,7 @@ import {
 	writingRecord,
 } from './helpers';
 
-const SESSIONS = /\/written-by-human\/v1\/sessions(\?|$)/;
+const SESSIONS = /\/nibtrace\/v1\/sessions(\?|$)/;
 
 test( 'the writing record works from the keyboard alone', async ( {
 	page,

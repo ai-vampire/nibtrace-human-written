@@ -3,7 +3,7 @@
  * The part of WP-CLI the plugin uses, declared for static analysis only. WP-CLI provides the
  * real classes when the commands run; PHPStan reads this file through scanFiles.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 namespace {

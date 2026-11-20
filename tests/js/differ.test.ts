@@ -2,13 +2,13 @@
  * The differ: renames, edits, insertions, removals and moves.
  */
 import { describe, expect, it } from 'vitest';
-import type { Unit } from '../../plugin/written-by-human/src/projection/project';
+import type { Unit } from '../../plugin/nibtrace-human-written/src/projection/project';
 import {
 	diffUnits,
 	longestIncreasingSubsequence,
 	sharedEnds,
 	textEdit,
-} from '../../plugin/written-by-human/src/record/differ';
+} from '../../plugin/nibtrace-human-written/src/record/differ';
 
 const unit = ( id: string, text: string, excluded = false ): Unit => ( {
 	id,

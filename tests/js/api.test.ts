@@ -3,12 +3,12 @@ import { describe, expect, it } from 'vitest';
 import {
 	parseDeletedCount,
 	parseStartedSession,
-} from '../../plugin/written-by-human/src/record/api';
+} from '../../plugin/nibtrace-human-written/src/record/api';
 import {
 	keyClass,
 	mayProduceText,
-} from '../../plugin/written-by-human/src/record/input';
-import { readRecordingSettings } from '../../plugin/written-by-human/src/record/settings';
+} from '../../plugin/nibtrace-human-written/src/record/input';
+import { readRecordingSettings } from '../../plugin/nibtrace-human-written/src/record/settings';
 
 describe( 'parseDeletedCount', () => {
 	it.each( [
@@ -118,7 +118,7 @@ describe( 'readRecordingSettings', () => {
 		const settings = {
 			site: 1,
 			user: 2,
-			restUrl: 'http://example.test/wp-json/written-by-human/v1/',
+			restUrl: 'http://example.test/wp-json/nibtrace/v1/',
 			nonce: 'abc',
 		};
 

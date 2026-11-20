@@ -2,17 +2,17 @@
 /**
  * Tests for the structural checks of batch payloads.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Recording\Payload;
+use Nibtrace\Recording\Payload;
 
 /**
- * @covers \WrittenByHuman\Recording\Payload
+ * @covers \Nibtrace\Recording\Payload
  */
 final class PayloadTest extends TestCase {
 
@@ -88,7 +88,7 @@ final class PayloadTest extends TestCase {
 		$result = ( new Payload() )->decode_batch( $bytes );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'written_by_human_batch_invalid', $result->get_error_code() );
+		$this->assertSame( 'nibtrace_batch_invalid', $result->get_error_code() );
 		$this->assertSame( 400, $result->get_error_data()['status'] ?? null );
 	}
 
@@ -96,7 +96,7 @@ final class PayloadTest extends TestCase {
 		$result = ( new Payload() )->decode_batch( str_repeat( ' ', Payload::MAX_BATCH_BYTES + 1 ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'written_by_human_batch_too_large', $result->get_error_code() );
+		$this->assertSame( 'nibtrace_batch_too_large', $result->get_error_code() );
 		$this->assertSame( 413, $result->get_error_data()['status'] ?? null );
 	}
 

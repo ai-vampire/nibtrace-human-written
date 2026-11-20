@@ -2,19 +2,19 @@
 /**
  * Tests for the PHP projector against the vectors shared with the TypeScript projector.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Projection\Projector;
-use WrittenByHuman\Projection\Text;
+use Nibtrace\Projection\Projector;
+use Nibtrace\Projection\Text;
 
 /**
- * @covers \WrittenByHuman\Projection\Projector
- * @covers \WrittenByHuman\Projection\Text::normalise
+ * @covers \Nibtrace\Projection\Projector
+ * @covers \Nibtrace\Projection\Text::normalise
  */
 final class ProjectorTest extends TestCase {
 

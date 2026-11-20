@@ -6,7 +6,7 @@
  * would reinstall the development site. The credentials come from the container's
  * environment; none are stored here.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- WordPress configuration names.

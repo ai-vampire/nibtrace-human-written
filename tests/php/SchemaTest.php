@@ -2,18 +2,18 @@
 /**
  * Tests for the plugin's tables on the database the environment runs (MariaDB in wp-env).
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Database\Schema;
-use WrittenByHuman\Database\SchemaError;
+use Nibtrace\Database\Schema;
+use Nibtrace\Database\SchemaError;
 
 /**
- * @covers \WrittenByHuman\Database\Schema
+ * @covers \Nibtrace\Database\Schema
  */
 final class SchemaTest extends TestCase {
 
@@ -84,7 +84,7 @@ final class SchemaTest extends TestCase {
 
 	public function test_a_payload_keeps_arbitrary_bytes(): void {
 		$table   = $this->schema()->table_names()['batches'];
-		$payload = "\x00\xff\xfe\xc3\x28\xed\xa0\x80" . random_bytes( 256 ) . gzdeflate( str_repeat( 'Written by Human. ', 50 ) );
+		$payload = "\x00\xff\xfe\xc3\x28\xed\xa0\x80" . random_bytes( 256 ) . gzdeflate( str_repeat( 'Nibtrace. ', 50 ) );
 
 		$inserted = $this->db()->insert(
 			$table,

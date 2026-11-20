@@ -2,7 +2,7 @@
  * End-to-end tests in Chromium, Firefox and WebKit against a running wp-env site
  * (PLAN.md section 12). Start the site first with npm run env:start (port 8888). Another
  * site of this project, such as the WordPress 7.0 one on port 8886, is chosen with
- * WBHUMAN_E2E_BASE_URL.
+ * NIBTRACE_E2E_BASE_URL.
  *
  * The WordPress test utilities read WP_BASE_URL, WP_USERNAME and WP_PASSWORD, which other
  * projects on the same machine may set; they are overwritten here, inside the test process
@@ -11,11 +11,11 @@
 import { defineConfig, devices } from '@playwright/test';
 import { join } from 'node:path';
 
-const baseURL = process.env.WBHUMAN_E2E_BASE_URL ?? 'http://localhost:8888';
+const baseURL = process.env.NIBTRACE_E2E_BASE_URL ?? 'http://localhost:8888';
 process.env.WP_BASE_URL = baseURL;
 // The wp-env defaults of the local development site.
-process.env.WP_USERNAME = process.env.WBHUMAN_E2E_USER ?? 'admin';
-process.env.WP_PASSWORD = process.env.WBHUMAN_E2E_PASSWORD ?? 'password';
+process.env.WP_USERNAME = process.env.NIBTRACE_E2E_USER ?? 'admin';
+process.env.WP_PASSWORD = process.env.NIBTRACE_E2E_PASSWORD ?? 'password';
 
 const artifacts = join( process.cwd(), 'artifacts' );
 process.env.WP_ARTIFACTS_PATH = artifacts;

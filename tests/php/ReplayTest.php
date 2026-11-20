@@ -2,21 +2,21 @@
 /**
  * Tests for the origin replay core.
  *
- * @package WrittenByHuman
+ * @package Nibtrace
  */
 
 declare( strict_types=1 );
 
-namespace WrittenByHuman\Tests;
+namespace Nibtrace\Tests;
 
-use WrittenByHuman\Recording\History;
-use WrittenByHuman\Recording\Payload;
-use WrittenByHuman\Recording\Replay;
+use Nibtrace\Recording\History;
+use Nibtrace\Recording\Payload;
+use Nibtrace\Recording\Replay;
 
 /**
- * @covers \WrittenByHuman\Recording\Replay
- * @covers \WrittenByHuman\Recording\History
- * @covers \WrittenByHuman\Recording\Payload::decode_batch
+ * @covers \Nibtrace\Recording\Replay
+ * @covers \Nibtrace\Recording\History
+ * @covers \Nibtrace\Recording\Payload::decode_batch
  */
 final class ReplayTest extends TestCase {
 

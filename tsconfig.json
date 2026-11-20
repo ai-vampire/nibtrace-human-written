@@ -17,5 +17,5 @@
 		"noEmit": true,
 		"jsx": "react-jsx"
 	},
-	"include": [ "plugin/written-by-human/src/**/*.ts", "plugin/written-by-human/src/**/*.tsx", "tests/js/**/*.ts", "vitest.config.mts" ]
+	"include": [ "plugin/nibtrace-human-written/src/**/*.ts", "plugin/nibtrace-human-written/src/**/*.tsx", "tests/js/**/*.ts", "vitest.config.mts" ]
 }

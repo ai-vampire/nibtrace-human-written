@@ -2,16 +2,16 @@
  * The classifier: typing budgets, pastes, and text that keeps its origin when it moves.
  */
 import { describe, expect, it } from 'vitest';
-import type { RawOp } from '../../plugin/written-by-human/src/record/differ';
+import type { RawOp } from '../../plugin/nibtrace-human-written/src/record/differ';
 import {
 	blockKey,
 	classify,
 	SourceRecord,
-} from '../../plugin/written-by-human/src/record/classify';
-import type { EventCounts } from '../../plugin/written-by-human/src/record/model';
-import { emptyCounts } from '../../plugin/written-by-human/src/record/model';
-import type { RecordState } from '../../plugin/written-by-human/src/record/state';
-import { stateFromStart } from '../../plugin/written-by-human/src/record/state';
+} from '../../plugin/nibtrace-human-written/src/record/classify';
+import type { EventCounts } from '../../plugin/nibtrace-human-written/src/record/model';
+import { emptyCounts } from '../../plugin/nibtrace-human-written/src/record/model';
+import type { RecordState } from '../../plugin/nibtrace-human-written/src/record/state';
+import { stateFromStart } from '../../plugin/nibtrace-human-written/src/record/state';
 
 const typed = ( chars: number ): EventCounts => ( {
 	...emptyCounts(),

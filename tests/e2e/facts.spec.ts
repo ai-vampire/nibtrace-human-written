@@ -6,7 +6,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
-import { share } from '../../plugin/written-by-human/src/evidence/display';
+import { share } from '../../plugin/nibtrace-human-written/src/evidence/display';
 import {
 	caretAtEnd,
 	copyFromOutside,
@@ -54,7 +54,7 @@ test( 'the shares in the sidebar equal the saved facts after a save', async ( {
 			unattributed: number;
 			unrecorded: number;
 		};
-	} >( page, 'GET', `written-by-human/v1/posts/${ postId }/evidence` );
+	} >( page, 'GET', `nibtrace/v1/posts/${ postId }/evidence` );
 	const { typed, pasted, unattributed, unrecorded } = evidence.counts;
 	const whole = typed + pasted + unattributed + unrecorded;
 	expect( typed ).toBeGreaterThan( 0 );

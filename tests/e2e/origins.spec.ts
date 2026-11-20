@@ -123,7 +123,7 @@ test( 'every character gets the origin the session gives it', async ( {
 	const evidence = await rest< { counts: Record< string, number > } >(
 		page,
 		'GET',
-		`written-by-human/v1/posts/${ postId }/evidence`
+		`nibtrace/v1/posts/${ postId }/evidence`
 	);
 	expect( evidence.counts ).toEqual( countOrigins( start ) );
 } );

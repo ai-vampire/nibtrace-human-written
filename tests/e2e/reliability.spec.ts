@@ -19,7 +19,7 @@ import {
 	storageStatePath,
 } from './helpers';
 
-const BATCHES = '**/written-by-human/v1/sessions/*/batches*';
+const BATCHES = '**/nibtrace/v1/sessions/*/batches*';
 
 test.beforeEach( async ( { page } ) => {
 	await setRecording( page, true );
