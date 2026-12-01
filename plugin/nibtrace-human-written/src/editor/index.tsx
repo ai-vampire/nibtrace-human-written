@@ -18,9 +18,11 @@ import {
 import { __ } from '@wordpress/i18n';
 import { registerPlugin } from '@wordpress/plugins';
 
+import { createBadgeFeature } from '../badge/feature';
 import { createEvidenceFeature } from '../evidence/feature';
 import { createRecordingFeature } from '../record/feature';
 import { LiveText } from '../record/live';
+import { createSharingFeature } from '../sharing/feature';
 import type { EditorFeature } from './feature';
 
 const PLUGIN = 'nibtrace';
@@ -39,6 +41,8 @@ const recording = createRecordingFeature( serverSettings, live );
 const features: readonly EditorFeature[] = [
 	recording,
 	createEvidenceFeature( live, recording ),
+	createSharingFeature(),
+	createBadgeFeature(),
 ];
 
 /** A pen over a line: the sidebar's icon in the top bar and the Options menu. */

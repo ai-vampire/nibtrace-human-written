@@ -9,6 +9,8 @@ declare( strict_types=1 );
 
 namespace Nibtrace\Tests;
 
+use Nibtrace\Badge\BadgeSettings;
+use Nibtrace\Badge\FactsPriming;
 use Nibtrace\Database\Schema;
 use Nibtrace\Database\SchemaError;
 use Nibtrace\Lifecycle\Uninstaller;
@@ -16,6 +18,7 @@ use Nibtrace\Plugin;
 use Nibtrace\Recording\Integrity;
 use Nibtrace\Settings\Preferences;
 use Nibtrace\Settings\Settings;
+use Nibtrace\Sharing\RateLimit;
 
 /**
  * @covers \Nibtrace\Lifecycle\Uninstaller
@@ -32,6 +35,7 @@ final class UninstallerTest extends TestCase {
 		// The single-site tests drop real tables, and that DDL commits the test transaction.
 		// Put the site back after the rollback: no stored settings, tables installed.
 		delete_option( Settings::OPTION );
+		delete_option( BadgeSettings::OPTION );
 		$this->schema()->install();
 	}
 
@@ -42,9 +46,11 @@ final class UninstallerTest extends TestCase {
 		$this->use_real_tables();
 		$user_id = $this->author_with_preferences();
 		$this->choose_deletion( false );
+		update_option( BadgeSettings::OPTION, array( 'enabled' => true ) );
 
 		$this->uninstaller()->run();
 
+		$this->assertTrue( ( new BadgeSettings( $this->settings() ) )->get()['enabled'], 'The badge settings stay too.' );
 		$this->assertTrue( $this->table_exists( $this->schema()->table_names()['batches'] ) );
 		$this->assertSame(
 			array(
@@ -57,15 +63,29 @@ final class UninstallerTest extends TestCase {
 		$this->assertTrue( $this->preferences()->get( $user_id )['recording'] );
 	}
 
-	public function test_the_scheduled_checks_go_even_when_the_data_is_kept(): void {
+	public function test_the_scheduled_events_go_even_when_the_data_is_kept(): void {
 		wp_clear_scheduled_hook( Integrity::HOOK );
 		wp_schedule_event( time() + 3600, 'hourly', Integrity::HOOK );
 		$this->assertIsInt( wp_next_scheduled( Integrity::HOOK ) );
+		wp_schedule_single_event( time() + 10, FactsPriming::HOOK, array( 123 ) );
+		$this->assertIsInt( wp_next_scheduled( FactsPriming::HOOK, array( 123 ) ) );
 		$this->choose_deletion( false );
 
 		$this->uninstaller()->uninstall_current_site();
 
 		$this->assertFalse( wp_next_scheduled( Integrity::HOOK ) );
+		$this->assertFalse( wp_next_scheduled( FactsPriming::HOOK, array( 123 ) ), 'An event of one post goes too.' );
+	}
+
+	public function test_the_plugins_transients_go_even_when_the_data_is_kept(): void {
+		set_transient( RateLimit::TRANSIENT_PREFIX . 'test', array( 'count' => 1 ), 600 );
+		set_transient( 'other_plugin_transient', 'kept', 600 );
+		$this->choose_deletion( false );
+
+		$this->uninstaller()->uninstall_current_site();
+
+		$this->assertFalse( get_transient( RateLimit::TRANSIENT_PREFIX . 'test' ) );
+		$this->assertSame( 'kept', get_transient( 'other_plugin_transient' ) );
 	}
 
 	/**
@@ -78,6 +98,7 @@ final class UninstallerTest extends TestCase {
 		update_post_meta( $post_id, Plugin::POST_META_PREFIX . 'facts', '{}' );
 		update_post_meta( $post_id, 'other_plugin_key', 'kept' );
 		$this->choose_deletion( true );
+		update_option( BadgeSettings::OPTION, array( 'enabled' => true ) );
 
 		$this->uninstaller()->run();
 
@@ -86,6 +107,7 @@ final class UninstallerTest extends TestCase {
 		}
 		// An explicit default bypasses the default registered with the setting.
 		$this->assertSame( 'deleted', get_option( Settings::OPTION, 'deleted' ) );
+		$this->assertSame( 'deleted', get_option( BadgeSettings::OPTION, 'deleted' ), 'Every feature\'s option goes too.' );
 		$this->assertSame( 0, $this->schema()->installed_version() );
 		$this->assertFalse( $this->preferences()->get( $user_id )['recording'] );
 		$this->assertSame( '', get_post_meta( $post_id, Plugin::POST_META_PREFIX . 'facts', true ), 'The plugin\'s post meta goes too.' );

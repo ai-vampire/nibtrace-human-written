@@ -12,6 +12,9 @@
 		"./plugin/nibtrace-human-written",
 		"https://downloads.wordpress.org/plugin/plugin-check.zip"
 	],
+	"themes": [
+		"./tests/e2e/themes/nibtrace-classic-test"
+	],
 	"mappings": {
 		"wp-content/nibtrace-dev/bin": "./bin",
 		"wp-content/nibtrace-dev/tests": "./tests",

@@ -1,0 +1,266 @@
+/*
+ * The evidence page (templates/evidence-page.php): a plain, readable document that follows the
+ * reader's colour scheme and keeps the focus visible.
+ */
+:root {
+	--nibtrace-text: #1e1e1e;
+	--nibtrace-muted: #50575e;
+	--nibtrace-background: #fff;
+	--nibtrace-surface: #f6f7f7;
+	--nibtrace-line: #c3c4c7;
+	--nibtrace-warning-text: #4f3500;
+	--nibtrace-warning-background: #fcf9e8;
+	--nibtrace-warning-line: #bd8600;
+	--nibtrace-focus: #2271b1;
+	--nibtrace-pasted: #fcf0e1;
+	--nibtrace-unattributed: #e7f0f7;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--nibtrace-text: #f0f0f1;
+		--nibtrace-muted: #c3c4c7;
+		--nibtrace-background: #1d2327;
+		--nibtrace-surface: #2c3338;
+		--nibtrace-line: #646970;
+		--nibtrace-warning-text: #fcf9e8;
+		--nibtrace-warning-background: #4f3500;
+		--nibtrace-warning-line: #dba617;
+		--nibtrace-focus: #72aee6;
+		--nibtrace-pasted: #4a3520;
+		--nibtrace-unattributed: #1f3446;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body.nibtrace-evidence {
+	margin: 0;
+	background: var(--nibtrace-background);
+	color: var(--nibtrace-text);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	font-size: 1rem;
+	line-height: 1.6;
+}
+
+.nibtrace-evidence__site,
+.nibtrace-evidence__main,
+.nibtrace-evidence__footer {
+	max-width: 42rem;
+	margin: 0 auto;
+	padding: 0 1rem;
+}
+
+.nibtrace-evidence__site {
+	padding-top: 1rem;
+	color: var(--nibtrace-muted);
+}
+
+.nibtrace-evidence__main h1 {
+	font-size: 1.75rem;
+	line-height: 1.25;
+	margin: 1rem 0 0.5rem;
+}
+
+.nibtrace-evidence__main h2 {
+	font-size: 1.25rem;
+	margin: 2rem 0 0.5rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--nibtrace-line);
+}
+
+.nibtrace-evidence__post {
+	font-size: 1.125rem;
+}
+
+.nibtrace-evidence__title {
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.nibtrace-evidence__state {
+	display: inline-block;
+	margin-inline-start: 0.5rem;
+	padding: 0 0.5rem;
+	border: 1px solid var(--nibtrace-line);
+	border-radius: 2px;
+	color: var(--nibtrace-muted);
+	font-size: 0.875rem;
+}
+
+.nibtrace-evidence__list {
+	display: grid;
+	grid-template-columns: minmax(10rem, max-content) 1fr;
+	gap: 0.25rem 1rem;
+	margin: 0.5rem 0 1rem;
+}
+
+.nibtrace-evidence__list dt {
+	color: var(--nibtrace-muted);
+}
+
+.nibtrace-evidence__list dd {
+	margin: 0;
+}
+
+.nibtrace-evidence__warning {
+	padding: 0.5rem 0.75rem;
+	border-inline-start: 4px solid var(--nibtrace-warning-line);
+	background: var(--nibtrace-warning-background);
+	color: var(--nibtrace-warning-text);
+}
+
+.nibtrace-evidence__note {
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+	padding: 0.5rem 0.75rem;
+	background: var(--nibtrace-surface);
+}
+
+.nibtrace-evidence__check {
+	display: grid;
+	gap: 0.5rem;
+	margin: 0.5rem 0 1rem;
+}
+
+.nibtrace-evidence__check[hidden] {
+	display: none;
+}
+
+.nibtrace-evidence__check textarea {
+	width: 100%;
+	padding: 0.5rem;
+	border: 1px solid var(--nibtrace-muted);
+	border-radius: 2px;
+	background: var(--nibtrace-background);
+	color: var(--nibtrace-text);
+	font: inherit;
+}
+
+.nibtrace-evidence__check button {
+	justify-self: start;
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--nibtrace-focus);
+	border-radius: 2px;
+	background: var(--nibtrace-focus);
+	color: var(--nibtrace-background);
+	font: inherit;
+	cursor: pointer;
+}
+
+.nibtrace-evidence__check button[disabled] {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+/* The replay: origins by pattern as well as colour; no animation. */
+.nibtrace-replay[hidden] {
+	display: none;
+}
+
+.nibtrace-replay__controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	margin: 0.5rem 0;
+}
+
+.nibtrace-replay__controls button,
+.nibtrace-replay__controls select {
+	min-height: 2.25rem;
+	padding: 0.25rem 0.75rem;
+	border: 1px solid var(--nibtrace-focus);
+	border-radius: 2px;
+	background: var(--nibtrace-background);
+	color: var(--nibtrace-text);
+	font: inherit;
+}
+
+.nibtrace-replay__controls button:first-child {
+	background: var(--nibtrace-focus);
+	color: var(--nibtrace-background);
+}
+
+.nibtrace-replay__position {
+	color: var(--nibtrace-muted);
+}
+
+.nibtrace-replay__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.25rem;
+	margin: 0.5rem 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.875rem;
+}
+
+.nibtrace-replay__text {
+	max-height: 24rem;
+	overflow: auto;
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--nibtrace-line);
+	background: var(--nibtrace-surface);
+	overflow-wrap: anywhere;
+}
+
+.nibtrace-replay__text p {
+	margin: 0 0 0.75rem;
+	white-space: pre-wrap;
+}
+
+.nibtrace-origin--pasted {
+	background: var(--nibtrace-pasted);
+	text-decoration: underline dotted 2px;
+	text-underline-offset: 0.2em;
+}
+
+.nibtrace-origin--unattributed {
+	background: var(--nibtrace-unattributed);
+	text-decoration: underline dashed 2px;
+	text-underline-offset: 0.2em;
+}
+
+.nibtrace-origin--unrecorded {
+	color: var(--nibtrace-muted);
+	font-style: italic;
+}
+
+.nibtrace-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.nibtrace-evidence__footer {
+	margin-top: 2rem;
+	padding-bottom: 2rem;
+	border-top: 1px solid var(--nibtrace-line);
+	color: var(--nibtrace-muted);
+	font-size: 0.875rem;
+}
+
+a {
+	color: var(--nibtrace-focus);
+}
+
+:focus-visible {
+	outline: 2px solid var(--nibtrace-focus);
+	outline-offset: 2px;
+}
+
+@media (max-width: 30rem) {
+	.nibtrace-evidence__list {
+		grid-template-columns: 1fr;
+	}
+
+	.nibtrace-evidence__list dd {
+		margin-bottom: 0.5rem;
+	}
+}

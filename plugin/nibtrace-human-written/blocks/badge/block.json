@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "nibtrace/badge",
+	"title": "Writing record badge",
+	"category": "widgets",
+	"description": "Shows readers how the post was written, from its writing record, when the site places the badge where this block is.",
+	"keywords": [ "writing", "record", "authorship", "human" ],
+	"textdomain": "nibtrace-human-written",
+	"attributes": {},
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false,
+		"color": {
+			"text": true,
+			"background": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "nibtrace-badge-editor"
+}

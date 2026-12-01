@@ -48,7 +48,7 @@ export function RecordingSection( { controller }: Props ) {
 							) }
 						</strong>
 					</p>
-					{ /* Version 1 of the recording notice (src/record/preferences.ts). */ }
+					{ /* Version 2 of the recording notice (src/record/preferences.ts). */ }
 					<p>
 						{ __(
 							'Records the text you add and remove, and when, in short intervals, including text you delete later.',
@@ -58,6 +58,12 @@ export function RecordingSection( { controller }: Props ) {
 					<p>
 						{ __(
 							'Text already in the post when you turn recording on counts as unrecorded.',
+							'nibtrace-human-written'
+						) }
+					</p>
+					<p>
+						{ __(
+							'If this site shows the writing record badge, readers can see a summary of the record under the posts you write in: the time spent writing, the sessions, and how much was typed and pasted. You can hide it on any post.',
 							'nibtrace-human-written'
 						) }
 					</p>

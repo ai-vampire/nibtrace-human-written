@@ -1,13 +1,16 @@
 /**
  * The recording feature of the editor: starts the controller, makes saves wait for the
- * record, provides the recording parts of the Writing record, and deletes the user's own
- * record of a post for whichever feature offers it.
+ * record, provides the recording parts of the Writing record, tells the other features when
+ * the user turns recording on or off, and deletes the user's own record of a post for
+ * whichever feature offers it.
  */
 import { Notice } from '@wordpress/components';
 import { addFilter } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 
 import type { EditorFeature } from '../editor/feature';
+import { announceRecordDeleted } from '../editor/record-deletion';
+import { announceRecordingSwitches } from '../editor/recording-switch';
 import { createRecordingApi } from './api';
 import { RecordingController } from './controller';
 import type { LiveText } from './live';
@@ -74,6 +77,7 @@ export function createRecordingFeature(
 			return edits;
 		}
 	);
+	announceRecordingSwitches( controller );
 	void controller.init();
 
 	function Section() {
@@ -86,7 +90,11 @@ export function createRecordingFeature(
 		name: 'recording',
 		Section,
 		Summary,
-		deleteRecord: ( post ) => controller.deleteRecord( post ),
+		deleteRecord: async ( post ) => {
+			const deleted = await controller.deleteRecord( post );
+			announceRecordDeleted( post );
+			return deleted;
+		},
 	};
 }
 

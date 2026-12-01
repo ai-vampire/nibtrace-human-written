@@ -32,9 +32,18 @@ final class Preferences {
 	public const OPTION = 'nibtrace_preferences';
 
 	/**
-	 * Current version of the notice shown before recording is turned on.
+	 * Current version of the notice shown before recording is turned on. Version 2 adds that
+	 * readers can see a summary of the record under the author's posts, which the author can hide
+	 * on each post (decision W24); authors who accepted version 1 accept it once more.
 	 */
-	public const RECORDING_NOTICE = 1;
+	public const RECORDING_NOTICE = 2;
+
+	/**
+	 * The first version of the recording notice that tells authors readers may see a summary of
+	 * the record; the reader badge shows only on posts whose writers accepted it or a later one,
+	 * as the badge's settings choose (decision W28).
+	 */
+	public const RECORDING_NOTICE_WITH_BADGE = 2;
 
 	/**
 	 * Current version of the notice shown before rhythm summaries are turned on.
@@ -158,6 +167,19 @@ final class Preferences {
 		}
 
 		return $preferences;
+	}
+
+	/**
+	 * The version of a feature's notice a user accepted on the current site, or 0 when none.
+	 *
+	 * @param int    $user_id User ID.
+	 * @param string $feature Feature.
+	 * @phpstan-param Feature $feature
+	 */
+	public function accepted_notice_version( int $user_id, string $feature ): int {
+		$notice = $this->get( $user_id )['notices'][ $feature ];
+
+		return null === $notice ? 0 : $notice['version'];
 	}
 
 	/**

@@ -10,10 +10,8 @@ declare( strict_types=1 );
 namespace Nibtrace\Evidence;
 
 use Nibtrace\Feature;
-use Nibtrace\Projection\Projector;
 use Nibtrace\Recording\Deletions;
 use Nibtrace\Recording\Integrity;
-use Nibtrace\Recording\Replay;
 use Nibtrace\Recording\Sessions;
 use Nibtrace\Recording\Store;
 use Nibtrace\Settings\Settings;
@@ -27,17 +25,11 @@ defined( 'ABSPATH' ) || exit;
 final class EvidenceFeature implements Feature {
 
 	/**
-	 * Facts of saved content.
-	 *
-	 * @var Facts
-	 */
-	private readonly Facts $facts;
-
-	/**
 	 * Constructor.
 	 *
 	 * @param Store     $store     Database access of the records.
 	 * @param Sessions  $sessions  Sessions.
+	 * @param Facts     $facts     Facts of saved content.
 	 * @param Deletions $deletions Deletion markers of the records.
 	 * @param Integrity $integrity Integrity checks of the records.
 	 * @param Settings  $settings  Site settings, for the recorded post types.
@@ -45,11 +37,11 @@ final class EvidenceFeature implements Feature {
 	public function __construct(
 		private readonly Store $store,
 		private readonly Sessions $sessions,
+		private readonly Facts $facts,
 		private readonly Deletions $deletions,
 		private readonly Integrity $integrity,
 		private readonly Settings $settings
 	) {
-		$this->facts = new Facts( $store, $sessions, new Projector(), new Replay() );
 	}
 
 	/**

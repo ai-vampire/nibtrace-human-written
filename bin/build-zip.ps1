@@ -46,14 +46,15 @@ try {
 
     npm run build
     if ($LASTEXITCODE -ne 0) { throw 'The production build failed.' }
-    foreach ($built in 'build/editor.js', 'build/editor.asset.php') {
+    foreach ($built in 'build/editor.js', 'build/editor.asset.php', 'build/evidence.js', 'build/evidence.asset.php', 'build/badge-editor.js', 'build/badge-editor.asset.php') {
         if (-not (Test-Path (Join-Path $plugin $built))) { throw "The build did not write $built." }
     }
 
-    # What ships: the bootstrap files, the PHP classes and the built script.
+    # What ships: the bootstrap files, the PHP classes, the block definitions, the built scripts
+    # and the static assets.
     $files = @(
         foreach ($name in "$slug.php", 'uninstall.php', 'readme.txt') { Get-Item (Join-Path $plugin $name) }
-        foreach ($folder in 'includes', 'build', 'languages') {
+        foreach ($folder in 'includes', 'blocks', 'build', 'assets', 'languages') {
             $path = Join-Path $plugin $folder
             if (Test-Path $path) { Get-ChildItem $path -Recurse -File }
         }

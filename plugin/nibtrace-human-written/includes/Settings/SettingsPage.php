@@ -106,9 +106,17 @@ final class SettingsPage {
 					<p><?php esc_html_e( 'Nibtrace records how posts are written in the block editor and turns that record into facts: how much of a post was typed, pasted or added by tools, how long its writing took, and whether its record is intact.', 'nibtrace-human-written' ); ?></p>
 					<ul class="ul-disc">
 						<li><?php esc_html_e( 'Nothing is recorded until an author turns recording on for themselves, after reading what is kept, in the editor\'s Writing record sidebar.', 'nibtrace-human-written' ); ?></li>
-						<li><?php esc_html_e( 'The records stay on this site. Nothing is sent anywhere.', 'nibtrace-human-written' ); ?></li>
+						<li><?php esc_html_e( 'The records stay on this site; the plugin sends nothing to other services.', 'nibtrace-human-written' ); ?></li>
 						<li><?php esc_html_e( 'Anyone who can edit a post sees its facts; each author can delete their own record of it. Personal data erasures delete the records; personal data exports list each writing session, and the full change log is exported with WP-CLI: wp nibtrace export.', 'nibtrace-human-written' ); ?></li>
+						<li><?php esc_html_e( 'Authors can share the evidence of a post with a secret link that works without a login, and revoke it at any time. The replay of their writing is shown only if they include it.', 'nibtrace-human-written' ); ?></li>
 						<li><?php esc_html_e( 'Tiers (Recorded, Mostly human-written, Human-written) arrive with their published criteria; until then posts say "Not judged yet".', 'nibtrace-human-written' ); ?></li>
+						<?php
+						/**
+						 * Prints further lines of the welcome card, as list items, for the features
+						 * that have settings on this screen.
+						 */
+						do_action( 'nibtrace_welcome_card_items' );
+						?>
 					</ul>
 					<p><?php esc_html_e( 'Below, choose which content types can be recorded.', 'nibtrace-human-written' ); ?></p>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -151,6 +159,7 @@ final class SettingsPage {
 						</td>
 					</tr>
 				</table>
+				<?php do_settings_sections( self::SLUG ); ?>
 				<?php submit_button(); ?>
 			</form>
 		</div>

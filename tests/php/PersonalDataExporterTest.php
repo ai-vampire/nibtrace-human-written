@@ -75,7 +75,7 @@ final class PersonalDataExporterTest extends TestCase {
 
 		$preferences = $this->shown( $result['data'][0] );
 		$this->assertSame( 'On', $preferences['Recording'] );
-		$this->assertMatchesRegularExpression( '/^Version 1, accepted \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/', $preferences['Recording notice'] );
+		$this->assertMatchesRegularExpression( '/^Version ' . Preferences::RECORDING_NOTICE . ', accepted \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/', $preferences['Recording notice'] );
 		$this->assertSame( 'Not accepted', $preferences['Rhythm notice'] );
 
 		$this->assertSame( 'nibtrace-session-' . $session['id'], $result['data'][1]['item_id'] );

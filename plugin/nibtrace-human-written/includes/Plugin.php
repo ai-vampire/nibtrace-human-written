@@ -9,8 +9,12 @@ declare( strict_types=1 );
 
 namespace Nibtrace;
 
+use Nibtrace\Badge\BadgeFeature;
+use Nibtrace\Badge\BadgeSettings;
+use Nibtrace\Badge\FactsPriming;
 use Nibtrace\Database\Schema;
 use Nibtrace\Evidence\EvidenceFeature;
+use Nibtrace\Evidence\Facts;
 use Nibtrace\Lifecycle\LifecycleFeature;
 use Nibtrace\Privacy\PrivacyFeature;
 use Nibtrace\Projection\Projector;
@@ -24,6 +28,8 @@ use Nibtrace\Recording\Store;
 use Nibtrace\Settings\Preferences;
 use Nibtrace\Settings\Settings;
 use Nibtrace\Settings\SettingsFeature;
+use Nibtrace\Sharing\Links;
+use Nibtrace\Sharing\SharingFeature;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -40,9 +46,20 @@ final class Plugin {
 	public const POST_META_PREFIX = '_nibtrace_';
 
 	/**
+	 * Every transient of the plugin starts with this, so an uninstall can find them all.
+	 */
+	public const TRANSIENT_PREFIX = 'nibtrace_';
+
+	/**
 	 * Every WP-Cron hook the plugin schedules, so an uninstall can clear them on every site.
 	 */
-	public const CRON_HOOKS = array( Integrity::HOOK );
+	public const CRON_HOOKS = array( Integrity::HOOK, FactsPriming::HOOK );
+
+	/**
+	 * The options of features beside the site settings, so an uninstall that deletes the data
+	 * deletes them too, even when the feature is no longer registered.
+	 */
+	public const FEATURE_OPTIONS = array( BadgeSettings::OPTION );
 
 	/**
 	 * Creates the services the features share and registers every feature. Called once from
@@ -57,13 +74,16 @@ final class Plugin {
 		$sessions    = new Sessions( $store, new Projector(), new Replay(), new Payload() );
 		$deletions   = new Deletions( $store );
 		$integrity   = new Integrity( $store, $sessions );
+		$facts       = new Facts( $store, $sessions, new Projector(), new Replay() );
 
 		$features = array(
 			new LifecycleFeature( $schema, $preferences ),
 			new SettingsFeature( $settings, $preferences ),
 			new RecordingFeature( $store, $sessions, $deletions, $integrity, $settings, $preferences ),
-			new EvidenceFeature( $store, $sessions, $deletions, $integrity, $settings ),
+			new EvidenceFeature( $store, $sessions, $facts, $deletions, $integrity, $settings ),
 			new PrivacyFeature( $store, $deletions, $preferences, $schema ),
+			new SharingFeature( new Links( $database, $schema ), $store, $facts, $deletions, $integrity ),
+			new BadgeFeature( $settings, $preferences, $facts, $integrity, $deletions, $store ),
 		);
 		foreach ( $features as $feature ) {
 			$feature->register();

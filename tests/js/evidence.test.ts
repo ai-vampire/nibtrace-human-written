@@ -36,6 +36,7 @@ function answer( changes: Record< string, unknown > = {} ) {
 		},
 		own_sessions: 2,
 		note: 'Drafted <on paper>.',
+		link: 'https://example.test/draft',
 		...changes,
 	};
 }
@@ -62,6 +63,7 @@ describe( 'parseEvidence', () => {
 			},
 			ownSessions: 2,
 			note: 'Drafted <on paper>.',
+			link: 'https://example.test/draft',
 		} );
 	} );
 
@@ -95,6 +97,7 @@ describe( 'parseEvidence', () => {
 		[ 'a malformed deletion', { deletions: [ { at: 'yesterday' } ] } ],
 		[ 'a time that is not a time', { last_at: 'soon' } ],
 		[ 'a note that is not text', { note: 7 } ],
+		[ 'a link that is not text', { link: null } ],
 		[ 'no integrity', { integrity: null } ],
 		[
 			'counts with an origin missing',

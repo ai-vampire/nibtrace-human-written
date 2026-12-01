@@ -132,7 +132,11 @@ export function EvidenceSection( { live, deleteRecord }: Props ) {
 			) }
 			{ evidence !== null && postId && (
 				<>
-					<NoteEditor post={ postId } saved={ evidence.note } />
+					<NoteEditor
+						post={ postId }
+						saved={ evidence.note }
+						savedLink={ evidence.link }
+					/>
 					<DeleteRecord
 						post={ postId }
 						ownSessions={ evidence.ownSessions }

@@ -1,11 +1,13 @@
 /**
  * Deleting one's own record of a post from the Writing record sidebar, behind a confirmation
  * dialog (PLAN.md section 4, decision W15). Only the user's own sessions go; the note stays.
+ * Other features say in the dialog what else goes with them (src/editor/record-deletion.ts).
  */
 import { Button, Modal, Notice } from '@wordpress/components';
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 
+import { RecordDeletionNotes } from '../editor/record-deletion';
 import { HEADING, messageOf } from './ui';
 
 interface Props {
@@ -157,6 +159,7 @@ export function DeleteRecord( {
 							'nibtrace-human-written'
 						) }
 					</p>
+					<RecordDeletionNotes />
 					{ error !== null && (
 						<Notice status="error" isDismissible={ false }>
 							{ error }

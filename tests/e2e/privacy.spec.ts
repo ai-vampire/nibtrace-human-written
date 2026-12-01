@@ -4,14 +4,15 @@
  * and leaves a marker, and deleting their account deletes the record they wrote after that.
  * The author is created fresh, so the editor shows them everything a new user sees.
  */
-import type { Browser, Page, Response } from '@playwright/test';
+import type { Page, Response } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { randomBytes } from 'node:crypto';
 
 import {
 	caretAtEnd,
 	closeWelcomeGuide,
+	createUser,
 	expectAccessible,
+	logIn,
 	paragraphs,
 	rest,
 	save,
@@ -19,13 +20,6 @@ import {
 } from './helpers';
 
 const SESSIONS = /\/nibtrace\/v1\/sessions(\?|$)/;
-
-interface Writer {
-	readonly id: number;
-	readonly username: string;
-	readonly email: string;
-	readonly password: string;
-}
 
 interface Evidence {
 	readonly sessions: number;
@@ -37,7 +31,7 @@ test( 'a new author’s record is exported, erased and deleted with the account'
 	browser,
 	browserName,
 } ) => {
-	const writer = await createWriter( page, browserName );
+	const writer = await createUser( page, 'writer', browserName, 'author' );
 	const title = `Privacy ${ browserName } ${ writer.id } <200 & more`;
 	const post = await rest< { id: number } >( page, 'POST', 'wp/v2/posts', {
 		title,
@@ -111,55 +105,6 @@ test( 'a new author’s record is exported, erased and deleted with the account'
 	expect( evidence.sessions ).toBe( 0 );
 	expect( evidence.deletions ).toHaveLength( 2 );
 } );
-
-/**
- * Creates an author with a password made for this test.
- *
- * @param page        Administrator's page.
- * @param browserName Browser, to keep the names apart.
- */
-async function createWriter(
-	page: Page,
-	browserName: string
-): Promise< Writer > {
-	const suffix = `${ browserName }${ Date.now() }`;
-	const username = `writer${ suffix }`;
-	const email = `writer${ suffix }@example.test`;
-	const password = randomBytes( 18 ).toString( 'base64url' );
-	const created = await rest< { id: number } >( page, 'POST', 'wp/v2/users', {
-		username,
-		email,
-		password,
-		roles: [ 'author' ],
-	} );
-	return { id: created.id, username, email, password };
-}
-
-/**
- * Logs the writer in, in a browser context of their own.
- *
- * @param browser Browser.
- * @param writer  Writer.
- */
-async function logIn( browser: Browser, writer: Writer ): Promise< Page > {
-	const context = await browser.newContext( {
-		storageState: { cookies: [], origins: [] },
-	} );
-	const page = await context.newPage();
-	await page.goto( '/wp-login.php' );
-	// The login page focuses its first field 200 ms after loading; a field filled before that
-	// can lose its text to the other one.
-	await expect( page.locator( '#user_login' ) ).toBeFocused();
-	await page
-		.getByLabel( 'Username or Email Address' )
-		.fill( writer.username );
-	await page
-		.getByLabel( 'Password', { exact: true } )
-		.fill( writer.password );
-	await page.getByRole( 'button', { name: 'Log In' } ).click();
-	await page.waitForURL( /\/wp-admin\// );
-	return page;
-}
 
 /**
  * Opens the post as a writer whose recording is off, turns it on from the Writing record

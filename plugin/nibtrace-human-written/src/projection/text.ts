@@ -8,7 +8,7 @@
  * One explicit whitespace list for both languages: JavaScript's \s includes U+FEFF and
  * PCRE's \s (with /u) includes U+0085, so neither built-in class can be used.
  */
-const WHITESPACE_CLASS =
+export const WHITESPACE_CLASS =
 	'[\\u0009-\\u000D\\u0020\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]';
 
 const WHITESPACE = new RegExp( `^${ WHITESPACE_CLASS }$`, 'u' );

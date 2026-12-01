@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Nibtrace – Human-Written Proof of Authorship
  * Description:       Records how posts are written in the block editor, so authors can show how much was written by a human. Opt-in per author; data stays on your site.
- * Version:           0.4.1
+ * Version:           0.5.0
  * Requires at least: 7.0
  * Requires PHP:      8.1
  * Author:            muzip

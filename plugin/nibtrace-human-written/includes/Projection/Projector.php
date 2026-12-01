@@ -34,6 +34,24 @@ final class Projector {
 	);
 
 	/**
+	 * Elements that start and end a line where a browser lays out text, apart from table cells.
+	 */
+	private const LINE_ELEMENTS = array( 'ADDRESS', 'ARTICLE', 'ASIDE', 'BLOCKQUOTE', 'CAPTION', 'DD', 'DETAILS', 'DIV', 'DL', 'DT', 'FIELDSET', 'FIGCAPTION', 'FIGURE', 'FOOTER', 'FORM', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HEADER', 'HR', 'LI', 'MAIN', 'NAV', 'OL', 'P', 'PRE', 'SECTION', 'SUMMARY', 'TABLE', 'TBODY', 'TFOOT', 'THEAD', 'TR', 'UL' );
+
+	/**
+	 * Constructor.
+	 *
+	 * @param bool $reading_lines Whether elements inside a block's HTML end lines and table cells
+	 *                            are separated by tabs, as a browser lays out the text a reader
+	 *                            copies: a table row, a list item of a list saved before list
+	 *                            items were blocks, or a paragraph of a classic block becomes a
+	 *                            line of its own. The evidence page reads the text this way; the
+	 *                            record never does, because the editor's projection does not.
+	 */
+	public function __construct( private readonly bool $reading_lines = false ) {
+	}
+
+	/**
 	 * Projects serialised post content into units, in document order.
 	 *
 	 * @param string $content Serialised block content (post_content), valid UTF-8.
@@ -123,7 +141,8 @@ final class Projector {
 	}
 
 	/**
-	 * Extracts text from an HTML fragment: decoded text nodes, and BR as a line break.
+	 * Extracts text from an HTML fragment: decoded text nodes, and BR as a line break; when
+	 * reading lines, also the line ends of LINE_ELEMENTS and a tab after each table cell.
 	 *
 	 * The Tag Processor returns the content of SCRIPT, STYLE, TEXTAREA, TITLE, IFRAME, NOEMBED,
 	 * NOFRAMES and XMP as part of their tag, never as text; NOSCRIPT is skipped here.
@@ -145,9 +164,15 @@ final class Projector {
 				$tag = $processor->get_tag();
 				if ( 'NOSCRIPT' === $tag ) {
 					$noscript_open = max( 0, $noscript_open + ( $processor->is_tag_closer() ? -1 : 1 ) );
-				} elseif ( 'BR' === $tag && 0 === $noscript_open ) {
+				} elseif ( 0 !== $noscript_open ) {
+					continue;
+				} elseif ( 'BR' === $tag ) {
 					// A closing "</br>" is a line break in HTML too.
 					$text .= "\n";
+				} elseif ( $this->reading_lines && in_array( $tag, self::LINE_ELEMENTS, true ) ) {
+					$text .= "\n";
+				} elseif ( $this->reading_lines && $processor->is_tag_closer() && ( 'TD' === $tag || 'TH' === $tag ) ) {
+					$text .= "\t";
 				}
 				continue;
 			}

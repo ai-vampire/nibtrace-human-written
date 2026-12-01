@@ -9,6 +9,8 @@ declare( strict_types=1 );
 
 namespace Nibtrace\Tests;
 
+use Nibtrace\Badge\BadgeSettings;
+use Nibtrace\Badge\BadgeSettingsSection;
 use Nibtrace\Settings\SettingsPage;
 use Nibtrace\Settings\Settings;
 
@@ -59,11 +61,27 @@ final class SettingsPageTest extends TestCase {
 
 		$this->assertStringContainsString( 'Welcome to Nibtrace', $html );
 		$this->assertStringContainsString( 'value="' . SettingsPage::DISMISS_ACTION . '"', $html );
-		$this->assertStringNotContainsString( 'badge', strtolower( $html ), 'No badge question before the badge exists (decision W16).' );
 
 		$this->settings()->dismiss_welcome();
 
 		$this->assertStringNotContainsString( 'Welcome to Nibtrace', $this->render() );
+	}
+
+	public function test_the_badge_asks_in_the_welcome_card_and_has_its_section_in_the_form(): void {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$section = new BadgeSettingsSection( new BadgeSettings( $this->settings() ) );
+		$section->add();
+		add_action( 'nibtrace_welcome_card_items', array( $section, 'render_welcome_item' ) );
+
+		$html = $this->render();
+
+		remove_action( 'nibtrace_welcome_card_items', array( $section, 'render_welcome_item' ) );
+		$this->assertStringContainsString( 'Readers can see a writing record badge under posts once you turn it on below', $html );
+		$this->assertStringContainsString( 'name="' . BadgeSettings::OPTION . '[enabled]" value="1"', $html );
+		$this->assertDoesNotMatchRegularExpression( '/\[enabled\]" value="1"\s+checked=/', $html, 'Off by default (decision V5).' );
+		$this->assertMatchesRegularExpression( '/\[placement\]" value="after"\s+checked=/', $html );
+		$this->assertMatchesRegularExpression( '/\[items\]\[\]" value="deletions"\s+checked=/', $html, 'Every item is on by default (decision W24).' );
+		$this->assertStringContainsString( 'id="nibtrace-badge-label"', $html );
 	}
 
 	public function test_only_administrators_with_a_valid_nonce_dismiss_the_welcome_card(): void {

@@ -37,6 +37,14 @@ export interface Evidence {
 	readonly integrity: Integrity;
 	readonly ownSessions: number;
 	readonly note: string;
+	/** The author's link to evidence elsewhere, an http or https address, or empty. */
+	readonly link: string;
+}
+
+/** The author note and link as the server stored them. */
+export interface StoredNote {
+	readonly note: string;
+	readonly link: string;
 }
 
 /** The server answered with data the sidebar cannot use. */
@@ -65,30 +73,37 @@ export async function fetchEvidence( post: number ): Promise< Evidence > {
 }
 
 /**
- * Writes the author note of a post; an empty note removes it.
+ * Writes the author note of a post and its link to evidence elsewhere; an empty note or link
+ * removes it.
  *
  * @param post Post ID.
  * @param note The note, plain text.
- * @return The note as the server stored it; rejects with the REST error or an
+ * @param link An http or https address, or empty.
+ * @return The note and link as the server stored them; rejects with the REST error or an
  *         InvalidEvidenceError.
  */
 export async function saveNote(
 	post: number,
-	note: string
-): Promise< string > {
+	note: string,
+	link: string
+): Promise< StoredNote > {
 	const answer = record(
 		await request< unknown >( {
 			path: `/nibtrace/v1/posts/${ post }/note`,
 			method: 'PUT',
-			data: { note },
+			data: { note, link },
 		} )
 	);
-	if ( ! answer || typeof answer.note !== 'string' ) {
+	if (
+		! answer ||
+		typeof answer.note !== 'string' ||
+		typeof answer.link !== 'string'
+	) {
 		throw new InvalidEvidenceError(
 			'The server answered the note with data the editor cannot read.'
 		);
 	}
-	return answer.note;
+	return { note: answer.note, link: answer.link };
 }
 
 const TIERS: readonly Tier[] = [
@@ -151,7 +166,8 @@ export function parseEvidence( value: unknown ): Evidence | null {
 		checkedAt === undefined ||
 		firstAt === undefined ||
 		lastAt === undefined ||
-		typeof data.note !== 'string'
+		typeof data.note !== 'string' ||
+		typeof data.link !== 'string'
 	) {
 		return null;
 	}
@@ -172,6 +188,7 @@ export function parseEvidence( value: unknown ): Evidence | null {
 		integrity: { checkedAt, unchecked, failing },
 		ownSessions,
 		note: data.note,
+		link: data.link,
 	};
 }
 

@@ -86,6 +86,22 @@ final class Facts {
 	}
 
 	/**
+	 * The cached facts of a post while they describe its saved content, without computing or
+	 * writing anything: what public pages read, where a miss shows nothing (decision W25). The
+	 * record's fingerprint is not compared, so a session that has not changed the text yet does
+	 * not take the facts away; they are prepared again after the next save.
+	 *
+	 * @param \WP_Post $post Post.
+	 * @return array<mixed>|null
+	 * @phpstan-return FactsData|null
+	 */
+	public function cached( \WP_Post $post ): ?array {
+		$cached = self::decode( get_post_meta( $post->ID, self::META_KEY, true ) );
+
+		return null !== $cached && hash( 'sha256', $post->post_content ) === $cached['saved_hash'] ? $cached : null;
+	}
+
+	/**
 	 * Computes the facts without the cache.
 	 *
 	 * @param \WP_Post $post       Post.

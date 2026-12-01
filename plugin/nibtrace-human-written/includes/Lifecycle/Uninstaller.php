@@ -85,17 +85,20 @@ final class Uninstaller {
 	}
 
 	/**
-	 * Clears the current site's scheduled events, which are not data and go in every case, then
-	 * deletes its tables, post meta, settings and user preferences when it chose to.
+	 * Clears the current site's scheduled events and transients, which are not records and go in
+	 * every case, then deletes its tables, post meta, settings and user preferences when it chose
+	 * to.
 	 *
 	 * The settings, which hold the choice, are deleted last, so a failed removal can be repeated.
 	 *
 	 * @throws SchemaError When a table cannot be dropped.
 	 */
 	public function uninstall_current_site(): void {
+		// Every event of each hook, whatever its arguments, such as the post of a preparation.
 		foreach ( Plugin::CRON_HOOKS as $hook ) {
-			wp_clear_scheduled_hook( $hook );
+			wp_unschedule_hook( $hook );
 		}
+		$this->delete_transients();
 		if ( ! $this->settings->deletes_data_on_uninstall() ) {
 			return;
 		}
@@ -103,7 +106,25 @@ final class Uninstaller {
 		$this->schema->drop();
 		$this->delete_post_meta();
 		$this->preferences->delete_all_on_current_site();
+		foreach ( Plugin::FEATURE_OPTIONS as $option ) {
+			delete_option( $option );
+		}
 		delete_option( Settings::OPTION );
+	}
+
+	/**
+	 * Deletes the plugin's transients on the current site, such as the hashed addresses of the
+	 * evidence page's request limit. With a persistent object cache they are not in the options
+	 * table and expire on their own.
+	 */
+	private function delete_transients(): void {
+		$db     = Plugin::database();
+		$prefix = '_transient_' . Plugin::TRANSIENT_PREFIX;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Runs once, on uninstall; the deletions below go through the transients API.
+		$names = $db->get_col( $db->prepare( 'SELECT option_name FROM %i WHERE option_name LIKE %s', $db->options, $db->esc_like( $prefix ) . '%' ) );
+		foreach ( $names as $name ) {
+			delete_transient( substr( (string) $name, strlen( '_transient_' ) ) );
+		}
 	}
 
 	/**

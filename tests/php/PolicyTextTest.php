@@ -26,6 +26,17 @@ final class PolicyTextTest extends TestCase {
 		$this->assertSame( $html, wp_kses_post( $html ), 'Nothing but plain paragraphs.' );
 	}
 
+	public function test_the_text_names_what_evidence_links_show_and_what_their_visitors_leave(): void {
+		$html = ( new PolicyText() )->content();
+
+		$this->assertStringContainsString( 'anyone who holds the link can open a page', $html );
+		$this->assertStringContainsString( 'shows text you deleted later and, while the post is not public, text the public cannot see', $html );
+		$this->assertStringContainsString( 'a keyed hash of their IP address', $html );
+		$this->assertStringContainsString( 'If this site shows the writing record badge, readers of the posts you write in see a summary of their record', $html );
+		$this->assertStringContainsString( 'You can hide the badge on any post.', $html );
+		$this->assertStringContainsString( 'The address itself is not stored.', $html );
+	}
+
 	public function test_the_text_is_offered_when_the_admin_starts(): void {
 		$offered = false;
 		foreach ( $GLOBALS['wp_filter']['admin_init']->callbacks as $callbacks ) {

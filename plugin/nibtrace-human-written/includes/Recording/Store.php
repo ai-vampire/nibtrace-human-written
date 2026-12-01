@@ -306,6 +306,58 @@ final class Store {
 	}
 
 	/**
+	 * Lists a user's sessions of one post, oldest first, with their active time and number of
+	 * recorded changes: what a replay goes through.
+	 *
+	 * @param int $user_id User ID.
+	 * @param int $post_id Post ID.
+	 * @return list<array{id: int, started_at: string, ended_at: string|null, active_ms: int, changes: int}>
+	 */
+	public function sessions_of_user_on_post( int $user_id, int $post_id ): array {
+		$tables = $this->schema->table_names();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The plugin's own tables; sessions change on every request.
+		$rows = $this->db->get_results( $this->db->prepare( 'SELECT s.id, s.started_at, s.ended_at, s.active_ms, ( SELECT COUNT(*) FROM %i b WHERE b.session_id = s.id AND b.seq > 0 ) AS changes FROM %i s WHERE s.user_id = %d AND s.post_id = %d ORDER BY s.started_at, s.id', $tables['batches'], $tables['sessions'], $user_id, $post_id ), ARRAY_A );
+
+		$sessions = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$sessions[] = array(
+				'id'         => self::to_int( $row['id'] ),
+				'started_at' => self::to_string( $row['started_at'] ),
+				'ended_at'   => null === $row['ended_at'] ? null : self::to_string( $row['ended_at'] ),
+				'active_ms'  => self::to_int( $row['active_ms'] ),
+				'changes'    => self::to_int( $row['changes'] ),
+			);
+		}
+
+		return $sessions;
+	}
+
+	/**
+	 * Goes through at most a number of a session's batches after a sequence number, in order.
+	 * The rows are read at once, but a payload is restored only when its batch is taken, so a
+	 * reader that stops early restores no more than it uses.
+	 *
+	 * @param int $session_id Session ID.
+	 * @param int $after_seq  Sequence number the list starts after.
+	 * @param int $limit      Most batches returned.
+	 * @return \Generator<int, array<mixed>>
+	 * @phpstan-return \Generator<int, BatchRow, mixed, void>
+	 * @throws StoreError When the batches cannot be read, or the payload of a taken batch cannot
+	 *                    be decompressed; a failed query must not look like the session's end.
+	 */
+	public function batches_page( int $session_id, int $after_seq, int $limit ): \Generator {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The plugin's own table.
+		$rows = $this->db->get_results( $this->db->prepare( 'SELECT seq, received_ms, payload, payload_encoding, previous_hash, hash FROM %i WHERE session_id = %d AND seq > %d ORDER BY seq LIMIT %d', $this->table( 'batches' ), $session_id, $after_seq, $limit ), ARRAY_A );
+		if ( ! is_array( $rows ) || '' !== $this->db->last_error ) {
+			throw new StoreError( 'The batches of session ' . (int) $session_id . ' could not be read: ' . esc_html( $this->db->last_error ) );
+		}
+
+		foreach ( $rows as $row ) {
+			yield $this->batch_row( $row );
+		}
+	}
+
+	/**
 	 * Lists the posts a user has sessions on, on the current site.
 	 *
 	 * @param int $user_id User ID.
@@ -440,6 +492,19 @@ final class Store {
 	}
 
 	/**
+	 * Lists the users who have sessions of a post on the current site.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return list<int>
+	 */
+	public function writers_of_post( int $post_id ): array {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The plugin's own table; sessions change on every request.
+		$ids = $this->db->get_col( $this->db->prepare( 'SELECT DISTINCT user_id FROM %i WHERE post_id = %d', $this->table( 'sessions' ), $post_id ) );
+
+		return array_map( array( self::class, 'to_int' ), $ids );
+	}
+
+	/**
 	 * Counts one user's sessions of a post.
 	 *
 	 * @param int $post_id Post ID.
@@ -448,6 +513,18 @@ final class Store {
 	public function count_user_sessions_of_post( int $post_id, int $user_id ): int {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The plugin's own table; sessions change on every request.
 		return self::to_int( $this->db->get_var( $this->db->prepare( 'SELECT COUNT(*) FROM %i WHERE post_id = %d AND user_id = %d', $this->table( 'sessions' ), $post_id, $user_id ) ) );
+	}
+
+	/**
+	 * Whether one user has a session of a post that started at or before a time.
+	 *
+	 * @param int    $post_id Post ID.
+	 * @param int    $user_id User ID.
+	 * @param string $time    UTC time, "Y-m-d H:i:s".
+	 */
+	public function has_user_session_of_post_started_by( int $post_id, int $user_id, string $time ): bool {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The plugin's own table; sessions change on every request.
+		return null !== $this->db->get_var( $this->db->prepare( 'SELECT id FROM %i WHERE post_id = %d AND user_id = %d AND started_at <= %s LIMIT 1', $this->table( 'sessions' ), $post_id, $user_id, $time ) );
 	}
 
 	/**

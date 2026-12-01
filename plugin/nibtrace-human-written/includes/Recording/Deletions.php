@@ -53,6 +53,17 @@ final class Deletions {
 			return 0;
 		}
 
+		/**
+		 * Fires after part of a post's record was deleted, so derived data can be dropped. It
+		 * fires before the deletion marker is written, so data derived from the deleted sessions,
+		 * such as their evidence links, goes even when the marker cannot be stored.
+		 *
+		 * @param int $post_id Post ID.
+		 * @param int $deleted Number of sessions deleted.
+		 * @param int $user_id Whose sessions they were; it is never stored with the marker.
+		 */
+		do_action( 'nibtrace_record_deleted', $post_id, $deleted, $user_id );
+
 		$marker = array(
 			'at'       => gmdate( 'Y-m-d\TH:i:s\Z', intdiv( $now_ms, 1000 ) ),
 			'sessions' => $deleted,
@@ -60,14 +71,6 @@ final class Deletions {
 		if ( false === add_post_meta( $post_id, self::MARKER_KEY, wp_slash( (string) wp_json_encode( $marker ) ) ) ) {
 			throw new StoreError( 'The sessions of post ' . (int) $post_id . ' were deleted, but the deletion marker could not be stored.' );
 		}
-
-		/**
-		 * Fires after part of a post's record was deleted, so derived data can be dropped.
-		 *
-		 * @param int $post_id Post ID.
-		 * @param int $deleted Number of sessions deleted.
-		 */
-		do_action( 'nibtrace_record_deleted', $post_id, $deleted );
 
 		return $deleted;
 	}

@@ -122,6 +122,7 @@ final class EvidenceController {
 				'integrity'        => $this->integrity->of_post( $post->ID ),
 				'own_sessions'     => $this->store->count_user_sessions_of_post( $post->ID, get_current_user_id() ),
 				'note'             => AuthorNote::of( $post->ID ),
+				'link'             => AuthorNote::link_of( $post->ID ),
 			)
 		);
 	}
@@ -279,6 +280,10 @@ final class EvidenceController {
 				),
 				'note'             => array(
 					'description' => __( 'The author note, plain text; empty when there is none.', 'nibtrace-human-written' ),
+					'type'        => 'string',
+				),
+				'link'             => array(
+					'description' => __( 'The link to evidence elsewhere, an http or https address; empty when there is none.', 'nibtrace-human-written' ),
 					'type'        => 'string',
 				),
 			),

@@ -1,0 +1,19 @@
+/*
+Theme Name: Nibtrace classic test theme
+Description: A minimal classic theme for the end-to-end tests of Nibtrace: the loop with the_content, wp_head and wp_footer, and nothing else.
+Version: 1.0.0
+Requires at least: 7.0
+Requires PHP: 8.1
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: nibtrace-classic-test
+*/
+
+body {
+	max-width: 40em;
+	margin: 2em auto;
+	padding: 0 1em;
+	font-family: Georgia, serif;
+	color: #1e1e1e;
+	background: #fff;
+}

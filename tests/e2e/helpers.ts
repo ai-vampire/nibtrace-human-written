@@ -4,8 +4,9 @@
  * of every character of the post's current text.
  */
 import AxeBuilder from '@axe-core/playwright';
-import type { Frame, Locator, Page } from '@playwright/test';
+import type { Browser, Frame, Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
+import { randomBytes } from 'node:crypto';
 
 import { countOrigins as countUnits } from '../../plugin/nibtrace-human-written/src/evidence/tiers';
 
@@ -75,7 +76,12 @@ export async function rest< T >(
 }
 
 /**
- * Turns recording on (accepting notice version 1) or off for the logged-in user.
+ * Version of the recording notice that the plugin shows (includes/Settings/Preferences.php).
+ */
+export const RECORDING_NOTICE_VERSION = 2;
+
+/**
+ * Turns recording on (accepting the current notice) or off for the logged-in user.
  *
  * @param page Page.
  * @param on   New state.
@@ -86,9 +92,94 @@ export async function setRecording( page: Page, on: boolean ): Promise< void > {
 		'PUT',
 		'nibtrace/v1/me/preferences',
 		on
-			? { accept_recording_notice: 1, recording: true }
+			? {
+					accept_recording_notice: RECORDING_NOTICE_VERSION,
+					recording: true,
+				}
 			: { recording: false }
 	);
+}
+
+/** A user made for one test, with a password of its own. */
+export interface TestUser {
+	readonly id: number;
+	readonly username: string;
+	readonly email: string;
+	readonly password: string;
+}
+
+/**
+ * Creates a user with a password made for this test.
+ *
+ * @param page        Administrator's page.
+ * @param name        Start of the user name; the browser and the time make it unique.
+ * @param browserName Browser, to keep the names apart.
+ * @param role        Role.
+ */
+export async function createUser(
+	page: Page,
+	name: string,
+	browserName: string,
+	role: string
+): Promise< TestUser > {
+	const username = `${ name }${ browserName }${ Date.now() }`;
+	const email = `${ username }@example.test`;
+	const password = randomBytes( 18 ).toString( 'base64url' );
+	const created = await rest< { id: number } >( page, 'POST', 'wp/v2/users', {
+		username,
+		email,
+		password,
+		roles: [ role ],
+	} );
+	return { id: created.id, username, email, password };
+}
+
+/**
+ * Deletes a user made for a test, giving their posts to the administrator.
+ *
+ * @param page Administrator's page.
+ * @param id   The user.
+ */
+export async function deleteUser( page: Page, id: number ): Promise< void > {
+	const me = await rest< { id: number } >( page, 'GET', 'wp/v2/users/me' );
+	await rest(
+		page,
+		'DELETE',
+		`wp/v2/users/${ id }?force=true&reassign=${ me.id }`
+	);
+}
+
+/**
+ * Logs a user in, in a browser context of their own.
+ *
+ * @param browser Browser.
+ * @param user    User.
+ */
+export async function logIn(
+	browser: Browser,
+	user: TestUser
+): Promise< Page > {
+	const context = await browser.newContext( {
+		storageState: { cookies: [], origins: [] },
+	} );
+	const page = await context.newPage();
+	await page.goto( '/wp-login.php' );
+	// The login page focuses its first field 200 ms after loading; a field filled before that
+	// can lose its text to the other one.
+	await expect( page.locator( '#user_login' ) ).toBeFocused();
+	await page.getByLabel( 'Username or Email Address' ).fill( user.username );
+	await page.getByLabel( 'Password', { exact: true } ).fill( user.password );
+	await page.getByRole( 'button', { name: 'Log In' } ).click();
+	await page.waitForURL( /\/wp-admin\// );
+	// A first-time user's editor can load the welcome guide's preference after the guide was
+	// turned off, and then show it over the page anyway; close it whenever it is in the way.
+	await page.addLocatorHandler(
+		page.getByRole( 'dialog', { name: 'Welcome to the editor' } ),
+		async ( guide ) => {
+			await guide.getByRole( 'button', { name: 'Close' } ).click();
+		}
+	);
+	return page;
 }
 
 /**
